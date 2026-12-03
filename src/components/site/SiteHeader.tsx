@@ -19,6 +19,7 @@ import {
 import { FUNCTION_NAV, PRIMARY_NAV, PRODUCT_NAV, RESOURCE_NAV, SERVICE_NAV } from "@/data/siteNav";
 import { INDUSTRIES } from "@/data/solutionsData";
 import { ProductMark } from "./ProductMark";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { DemoButton } from "./DemoModal";
 import { cn } from "@/lib/utils";
 
@@ -112,12 +113,13 @@ export function SiteHeader() {
         className={cn(
           "flex h-[54px] items-center justify-between gap-4 rounded-full border pl-5 pr-2 transition-[background-color,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)] sm:gap-6",
           solid
-            ? "border-white/[0.1] bg-[#070c18]/85 shadow-[0_16px_40px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md"
-            : "border-white/[0.07] bg-white/[0.025] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+            ? "border-[var(--line-soft)] bg-[var(--surface-nav)] shadow-[var(--shadow-float)] backdrop-blur-md"
+            : "border-[var(--line-soft)] bg-[var(--surface-nav-idle)]"
         )}
       >
         <Link href="/" aria-label="BridgeOne home" className="flex shrink-0 items-center rounded-lg">
-          <Image src="/brand/logo-white.png" alt="BridgeOne" width={720} height={148} priority className="h-6 w-auto sm:h-7" />
+          <Image src="/brand/logo-color.png" alt="BridgeOne" width={720} height={148} priority className="only-light h-6 w-auto sm:h-7" />
+          <Image src="/brand/logo-white.png" alt="BridgeOne" width={720} height={148} priority className="only-dark h-6 w-auto sm:h-7" />
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
@@ -179,7 +181,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link href="/products" className="btn btn-sm rounded-full text-slate-700 hover:bg-white/[0.06] hover:text-slate-900">
+          <ThemeToggle />
+          <Link href="/products" className="btn btn-sm rounded-full text-slate-700 hover:bg-[var(--hover-soft)] hover:text-slate-900">
             Explore Products
           </Link>
           <DemoButton size="sm" source="Header" className="rounded-full px-4">
@@ -187,9 +190,11 @@ export function SiteHeader() {
           </DemoButton>
         </div>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle />
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-slate-800 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-soft)] bg-[var(--hover-soft)] text-slate-800 lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls={`${baseId}-mobile`}
@@ -197,6 +202,7 @@ export function SiteHeader() {
         >
           {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
+        </div>
       </div>
       </div>
 
@@ -210,7 +216,7 @@ export function SiteHeader() {
             className="absolute inset-x-0 top-full"
           >
             <div className="container-site pt-2.5">
-              <div className="anim-rise overflow-hidden rounded-lg border border-white/10 bg-[#0a1222] shadow-[0_40px_80px_-24px_rgba(0,0,0,0.9)]" style={{ animationDuration: "320ms" }}>
+              <div className="anim-rise overflow-hidden rounded-lg border border-[var(--line-soft)] bg-[var(--surface-panel)] shadow-[var(--shadow-panel)]" style={{ animationDuration: "320ms" }}>
                 {key === "products" ? <ProductsPanel /> : null}
                 {key === "solutions" ? <SolutionsPanel /> : null}
                 {key === "services" ? <ServicesPanel /> : null}
@@ -226,7 +232,7 @@ export function SiteHeader() {
         id={`${baseId}-mobile`}
         data-lenis-prevent
         hidden={!mobileOpen}
-        className="fixed inset-x-0 bottom-0 top-[68px] z-50 overflow-y-auto border-t border-white/10 bg-[#070b16] lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[68px] z-50 overflow-y-auto border-t border-[var(--line-soft)] bg-[var(--surface-drawer)] lg:hidden"
       >
         <MobileNav />
       </div>

@@ -11,7 +11,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 /** Industry-specific dashboard preview (fictional demo data). */
 export function IndustryPreview({ industry }: { industry: IndustrySolution }) {
   return (
-    <div className="flex h-full flex-col gap-3 bg-[#070d1a] p-4">
+    <div className="flex h-full flex-col gap-3 bg-[var(--surface-app)] p-4">
       <div className="grid grid-cols-3 gap-2">
         {industry.kpis.map((k, i) => (
           <div key={k.label} className="anim-rise rounded-xl border border-slate-200/90 bg-white p-2.5" style={d(i * 80)}>

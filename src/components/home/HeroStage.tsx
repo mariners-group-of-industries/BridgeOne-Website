@@ -118,7 +118,7 @@ export function HeroStage() {
       {/* 5. Floating CRM pipeline (left) */}
       <div ref={leftRef} className="pointer-events-none absolute -left-10 bottom-28 hidden w-[250px] lg:block xl:-left-16">
         <div className="anim-float" style={d(0)}>
-          <div className="anim-toast rounded-2xl border border-white/10 bg-[#0c1629]/95 p-3 shadow-[var(--shadow-modal)] backdrop-blur" style={d(1000)}>
+          <div className="anim-toast rounded-2xl border border-[var(--line-soft)] bg-[var(--surface-float)] p-3 shadow-[var(--shadow-modal)] backdrop-blur" style={d(1000)}>
             <div className="mb-2 flex items-center justify-between">
               <span className="text-[11px] font-semibold">
                 BridgeOne <span className="text-teal-600">CRM</span>
@@ -155,7 +155,7 @@ export function HeroStage() {
         ].map(([Icon, title, meta, color, delay]) => {
           const I = Icon as typeof BellRing;
           return (
-            <div key={title as string} className="anim-toast flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0c1629]/95 p-2.5 shadow-[var(--shadow-window)] backdrop-blur" style={d(delay as number)}>
+            <div key={title as string} className="anim-toast flex items-start gap-2.5 rounded-xl border border-[var(--line-soft)] bg-[var(--surface-float)] p-2.5 shadow-[var(--shadow-window)] backdrop-blur" style={d(delay as number)}>
               <I className={`mt-0.5 h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
               <div className="min-w-0 leading-tight">
                 <p className="truncate text-[11px] font-medium">{title as string}</p>
@@ -164,7 +164,7 @@ export function HeroStage() {
             </div>
           );
         })}
-        <div className="anim-toast mt-16 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0c1629]/95 p-3 shadow-[var(--shadow-modal)] backdrop-blur" style={d(1950)}>
+        <div className="anim-toast mt-16 flex items-center gap-3 rounded-2xl border border-[var(--line-soft)] bg-[var(--surface-float)] p-3 shadow-[var(--shadow-modal)] backdrop-blur" style={d(1950)}>
           <Ring value={94} size={48} stroke={6} color="#0284C7" delay={2000}>
             <span className="tabular text-[10px] font-semibold">94%</span>
           </Ring>
@@ -186,7 +186,7 @@ export function HeroStage() {
           ))}
         </svg>
         {MODULE_CHIPS.map((c) => (
-          <div key={c.label} data-chip className="absolute left-1/2 top-[52px] -ml-[96px] flex w-[192px] items-center gap-2.5 rounded-md border border-white/10 bg-[#0c1629]/95 p-2 pr-3 opacity-0 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)]">
+          <div key={c.label} data-chip className="absolute left-1/2 top-[52px] -ml-[96px] flex w-[192px] items-center gap-2.5 rounded-md border border-[var(--line-soft)] bg-[var(--surface-float)] p-2 pr-3 opacity-0 shadow-[var(--shadow-float)]">
             <Icon3D name={c.icon} size={30} />
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[12px] font-medium text-slate-900">{c.label}</span>

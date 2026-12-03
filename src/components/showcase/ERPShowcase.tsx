@@ -226,7 +226,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
                 </AppWindow>
                 <div
                   key={`n-${chapter.id}`}
-                  className="anim-toast pointer-events-none absolute -right-3 top-16 hidden items-start gap-2.5 rounded-md border border-white/10 bg-[#0c1629]/95 p-2.5 shadow-[0_20px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur sm:flex xl:-right-8"
+                  className="anim-toast pointer-events-none absolute -right-3 top-16 hidden items-start gap-2.5 rounded-md border border-[var(--line-soft)] bg-[var(--surface-float)] p-2.5 shadow-[var(--shadow-float)] backdrop-blur sm:flex xl:-right-8"
                   style={{ "--d": "450ms" } as React.CSSProperties}
                   aria-hidden="true"
                 >

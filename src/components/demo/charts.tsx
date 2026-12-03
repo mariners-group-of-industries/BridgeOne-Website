@@ -101,7 +101,7 @@ export function AreaChart({
         className="anim-draw"
         style={{ "--len": 1, "--d": `${delay}ms` } as CSSProperties}
       />
-      <circle cx={last[0]} cy={last[1]} r="3.5" fill="#0a1222" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" className="anim-fade" style={{ "--d": `${delay + 1200}ms` } as CSSProperties} />
+      <circle cx={last[0]} cy={last[1]} r="3.5" fill="var(--surface-window)" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" className="anim-fade" style={{ "--d": `${delay + 1200}ms` } as CSSProperties} />
     </svg>
   );
 }
@@ -360,7 +360,7 @@ export function Status({ tone, children }: { tone: keyof typeof STATUS_STYLES; c
 export function Avatar({ initials, color = "#2563EB", size = 22 }: { initials: string; color?: string; size?: number }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-2 ring-[#0a1222]"
+      className="inline-flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-2 ring-[var(--surface-window)]"
       style={{ width: size, height: size, backgroundColor: color, fontSize: size * 0.4 }}
       aria-hidden="true"
     >

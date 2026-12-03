@@ -152,7 +152,7 @@ function CrmVisual() {
   return (
     <div className="absolute inset-x-5 top-6 grid grid-cols-3 gap-2 sm:inset-x-8">
       {cols.map((c, i) => (
-        <div key={c.name} className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2">
+        <div key={c.name} className="rounded-xl border border-[var(--line-soft)] bg-slate-50 p-2">
           <p className="mb-2 text-[10px] font-medium text-slate-500">{c.name}</p>
           <div className="space-y-1.5">
             {c.cards.map(([n, ini, col], j) => (

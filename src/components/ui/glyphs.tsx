@@ -157,3 +157,5 @@ export const Wallet = make("wallet");
 export const Workflow = make("workflow");
 export const X = make("x");
 export const Zap = make("zap");
+export const Sun = make("sun");
+export const Moon = make("moon");

@@ -84,6 +84,8 @@ export const GLYPH_INDEX = {
   "maximize": 80,
   "palette": 81,
   "video": 82,
-  "cpu": 83
+  "cpu": 83,
+  "sun": 84,
+  "moon": 85
 } as const;
 export type GlyphName = keyof typeof GLYPH_INDEX;

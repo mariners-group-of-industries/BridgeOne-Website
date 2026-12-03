@@ -30,7 +30,7 @@ export function PortfolioSection() {
           <article data-reveal="" className="card flex flex-col overflow-hidden rounded-3xl">
             <div className="relative bg-gradient-to-b from-emerald-50 to-transparent p-5 sm:p-8">
               <AppWindow url="biniyogclub.com / projects" label="Illustrative Biniyog Club project discovery interface with lifecycle stages and funding progress">
-                <div className="grid grid-cols-1 gap-3 bg-[#070d1a] p-4 sm:grid-cols-[1fr_1.15fr]">
+                <div className="grid grid-cols-1 gap-3 bg-[var(--surface-app)] p-4 sm:grid-cols-[1fr_1.15fr]">
                   <div className="space-y-2">
                     <div className="flex gap-1.5 overflow-hidden">
                       {["All", "Packaging", "Food", "Transport"].map((t, i) => (

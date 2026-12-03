@@ -39,7 +39,7 @@ export function DashboardShell({
   compact?: boolean;
 }) {
   return (
-    <div className={cn("@container flex h-full min-h-0 bg-[#070d1a] text-slate-900", className)}>
+    <div className={cn("@container flex h-full min-h-0 bg-[var(--surface-app)] text-slate-900", className)}>
       {/* Sidebar */}
       <aside className="hidden w-[52px] shrink-0 flex-col border-r border-slate-200/80 bg-white @2xl:flex @4xl:w-[184px]">
         <div className="flex h-12 items-center gap-2 border-b border-slate-200/80 px-3.5">

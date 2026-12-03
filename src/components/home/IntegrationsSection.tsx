@@ -68,7 +68,7 @@ export function IntegrationsSection() {
 
           <div className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2">
             <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden="true" />
-            <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-blue-500/40 bg-[#0B1530] shadow-[0_0_0_10px_rgba(37,99,235,0.07)]">
+            <div className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-blue-500/40 bg-[var(--band-hub)] shadow-[0_0_0_10px_rgba(37,99,235,0.07)]">
               <Image src="/app-icon.png" alt="" width={96} height={96} className="h-11 w-11" />
               <span className="mt-1.5 text-[11px] font-medium text-white">BridgeOne</span>
             </div>
@@ -109,7 +109,7 @@ const NODE_ICON: Record<string, Icon3DName> = {
 
 function NodeCard({ node }: { node: Node }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-[#0B1224]/95 p-3 backdrop-blur">
+    <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-[var(--band-card)]/95 p-3 backdrop-blur">
       <Icon3D name={NODE_ICON[node.title] ?? "services/api"} size={34} className="-my-0.5" />
       <div className="min-w-0">
         <h3 className="text-[13.5px] font-medium text-white">{node.title}</h3>

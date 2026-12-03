@@ -144,7 +144,7 @@ export function AppWindow({
     <div
       className={cn(
         "overflow-hidden rounded-3xl border",
-        dark ? "border-white/10 bg-[#0B1224]" : "border-white/[0.09] bg-[#0a1222] shadow-[var(--shadow-window)]",
+        dark ? "border-white/10 bg-[#0B1224]" : "border-[var(--line-soft)] bg-[var(--surface-window)] shadow-[var(--shadow-window)]",
         className
       )}
       role="img"

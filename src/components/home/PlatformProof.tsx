@@ -8,7 +8,7 @@ import { ProductMark } from "@/components/site/ProductMark";
  */
 export function PlatformProof() {
   return (
-    <section aria-labelledby="proof-heading" className="border-y border-white/[0.06] py-10 lg:py-12">
+    <section aria-labelledby="proof-heading" className="border-y border-[var(--line-soft)] py-10 lg:py-12">
       <div className="container-site flex flex-col items-center gap-8 lg:flex-row lg:justify-between">
         <h2 id="proof-heading" className="max-w-xs text-center text-[15px] font-medium leading-snug text-slate-900 lg:text-left">
           Built for businesses that think beyond today.

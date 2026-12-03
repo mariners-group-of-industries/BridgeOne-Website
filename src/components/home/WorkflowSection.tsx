@@ -240,7 +240,7 @@ export function WorkflowSection() {
                           ? "border-sky-400/60 bg-sky-400/15 text-sky-300 shadow-[0_0_0_6px_rgba(56,189,248,0.08)]"
                           : on
                             ? "border-white/15 bg-white/[0.06] text-slate-200"
-                            : "border-white/10 bg-[#0B1224] text-slate-500 group-hover:text-slate-300"
+                            : "border-white/10 bg-[var(--band-card)] text-slate-500 group-hover:text-slate-300"
                       )}
                     >
                       <Icon className="h-5 w-5" aria-hidden="true" />
@@ -255,7 +255,7 @@ export function WorkflowSection() {
         </div>
 
         {/* Stage detail */}
-        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 rounded-3xl border border-white/10 bg-[#0B1224]/80 p-6 sm:p-8 md:grid-cols-2" aria-live="polite">
+        <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 rounded-3xl border border-white/10 bg-[var(--band-card)]/80 p-6 sm:p-8 md:grid-cols-2" aria-live="polite">
           <div key={`t-${stage.id}`} className="anim-rise">
             <p className="font-mono text-[11px] uppercase tracking-wider text-sky-400">
               Step {active + 1} of {STAGES.length} · {stage.dept}

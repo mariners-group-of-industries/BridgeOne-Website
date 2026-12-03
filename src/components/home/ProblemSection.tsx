@@ -102,7 +102,7 @@ export function ProblemSection() {
             <>
               Disconnected systems.
               <br />
-              <span className="text-slate-400">Disconnected decisions.</span>
+              <span className="text-white">Disconnected decisions.</span>
             </>
           }
           description="When finance, inventory, HR and sales each run on their own tools, leaders make decisions on numbers that are late, partial or contradictory."
@@ -139,7 +139,7 @@ export function ProblemSection() {
           {/* Central BridgeOne hub */}
           <div className="absolute left-1/2 top-[52.5%] -translate-x-1/2 -translate-y-1/2">
             <div data-hub-glow className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden="true" />
-            <div data-hub className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-blue-500/40 bg-[#0B1530] shadow-[0_0_0_8px_rgba(37,99,235,0.08),0_20px_60px_-10px_rgba(37,99,235,0.5)]">
+            <div data-hub className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-blue-500/40 bg-[var(--band-hub)] shadow-[0_0_0_8px_rgba(37,99,235,0.08),0_20px_60px_-10px_rgba(37,99,235,0.5)]">
               <Image src="/app-icon.png" alt="" width={96} height={96} className="h-11 w-11" />
               <span className="mt-1.5 text-[11px] font-medium text-white">BridgeOne</span>
             </div>
@@ -157,7 +157,7 @@ export function ProblemSection() {
           </ul>
           <div className="flex flex-col items-center" aria-hidden="true">
             <span className="h-10 w-px bg-gradient-to-b from-slate-700 to-blue-500" />
-            <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/40 bg-[#0B1530]">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/40 bg-[var(--band-hub)]">
               <Image src="/app-icon.png" alt="" width={64} height={64} className="h-8 w-8" />
             </span>
           </div>
@@ -188,7 +188,7 @@ const SILO_ICON: Record<string, Icon3DName> = {
 
 function SiloCard({ silo }: { silo: Silo }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-[#0B1224]/90 p-3.5 backdrop-blur-sm">
+    <div className="rounded-lg border border-white/10 bg-[var(--band-card)]/90 p-3.5 backdrop-blur-sm">
       <div className="flex items-start gap-3">
         <Icon3D name={SILO_ICON[silo.title] ?? "erp/overview"} size={34} className="-my-0.5 opacity-90 grayscale-[35%]" />
         <div className="min-w-0">

@@ -9,7 +9,7 @@ export function MobileBottomBar() {
   return (
     <nav
       aria-label="Quick actions"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#070b16]/95 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line-soft)] bg-[var(--surface-float)] px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md lg:hidden"
     >
       <div className="grid grid-cols-[1fr_1fr_1.4fr] gap-2">
         <a href={COMPANY_INFO.phoneHref} className="btn btn-secondary btn-sm min-h-[44px] text-[13px]">

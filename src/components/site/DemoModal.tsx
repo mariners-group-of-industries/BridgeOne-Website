@@ -32,7 +32,7 @@ export function DemoModalProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={value}>
       {children}
       <Modal open={state.open} onClose={close} labelledBy={titleId} className="max-w-2xl">
-        <div className="overflow-hidden rounded-lg border border-white/10 bg-[#0a1222] shadow-[0_40px_100px_-24px_rgba(0,0,0,0.95)]">
+        <div className="overflow-hidden rounded-lg border border-[var(--line-soft)] bg-[var(--surface-panel)] shadow-[var(--shadow-panel)]">
           <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-6 py-5">
             <div className="flex items-start gap-3">
               <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">

@@ -25,7 +25,8 @@ export function SiteFooter() {
       <div className="container-site relative pt-16 lg:pt-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Image src="/brand/logo-white.png" alt="BridgeOne" width={720} height={148} className="h-8 w-auto" />
+            <Image src="/brand/logo-color.png" alt="BridgeOne" width={720} height={148} className="only-light h-8 w-auto" />
+            <Image src="/brand/logo-white.png" alt="BridgeOne" width={720} height={148} className="only-dark h-8 w-auto" />
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-slate-400">{COMPANY_INFO.supportingDescription}</p>
             <ul className="mt-6 space-y-1 text-[14px] lg:space-y-2.5">
               <li>
@@ -115,11 +116,19 @@ export function SiteFooter() {
       {/* Oversized wordmark, reference-style sign-off */}
       <div className="container-site relative mt-12 select-none" aria-hidden="true">
         <Image
+          src="/brand/logo-color.png"
+          alt=""
+          width={720}
+          height={148}
+          className="only-light h-auto w-full opacity-[0.06]"
+          sizes="(max-width: 1280px) 100vw, 1280px"
+        />
+        <Image
           src="/brand/logo-white.png"
           alt=""
           width={720}
           height={148}
-          className="h-auto w-full opacity-[0.07]"
+          className="only-dark h-auto w-full opacity-[0.07]"
           sizes="(max-width: 1280px) 100vw, 1280px"
         />
       </div>
