@@ -48,7 +48,7 @@ function Panel({ title, action, children, className, delay = 0 }: { title: strin
   return (
     <div className={cn("anim-rise flex min-w-0 flex-col rounded-xl border border-slate-200/90 bg-white p-3", className)} style={d(delay)}>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="truncate text-[11px] font-semibold text-slate-700">{title}</p>
+        <p className="truncate text-[11px] font-medium text-slate-700">{title}</p>
         {action}
       </div>
       {children}
@@ -120,7 +120,7 @@ export function ErpOverview({ base = 0 }: { base?: number }) {
                 <span className="font-mono text-[10px] text-slate-500">{id}</span>
                 <span className="truncate text-[11px] text-slate-700">{label}</span>
               </div>
-              <span className="tabular shrink-0 text-[11px] font-semibold">{amt}</span>
+              <span className="tabular shrink-0 text-[11px] font-medium">{amt}</span>
             </div>
           ))}
         </div>
@@ -143,13 +143,13 @@ export function ErpFinance() {
       <KpiCard label="Payables due (7d)" value={<CountUp to={38.4} decimals={1} prefix="BDT " suffix=" L" delay={80} />} tone="neutral" delta="12 bills" delay={80} />
       <KpiCard label="Vouchers pending" value={<CountUp to={23} delay={160} />} delay={160} className="hidden @xl:block" />
 
-      <Panel title="Invoices" className="col-span-2" delay={200} action={<span className="rounded-md bg-blue-600 px-2 py-0.5 text-[10px] font-semibold text-white">+ New invoice</span>}>
+      <Panel title="Invoices" className="col-span-2" delay={200} action={<span className="rounded-md bg-blue-600 px-2 py-0.5 text-[10px] font-medium text-white">+ New invoice</span>}>
         <div className="divide-y divide-slate-100">
           {invoices.map(([id, c, amt, st, tone], i) => (
             <div key={id} className="anim-rise grid grid-cols-[auto_1fr_auto] items-center gap-3 py-1.5 @xl:grid-cols-[auto_1fr_auto_auto]" style={d(300 + i * 90)}>
               <span className="font-mono text-[10px] text-slate-500">{id}</span>
               <span className="truncate text-[11px] font-medium text-slate-800">{c}</span>
-              <span className="tabular hidden text-[11px] font-semibold @xl:block">{amt}</span>
+              <span className="tabular hidden text-[11px] font-medium @xl:block">{amt}</span>
               <Status tone={tone}>{st}</Status>
             </div>
           ))}
@@ -198,10 +198,10 @@ export function ErpInventory() {
           ].map(([n, v, c], i) => (
             <div key={n as string} className="flex items-center gap-2">
               <Ring value={v as number} size={40} stroke={5} color={c as string} delay={200 + i * 100}>
-                <span className="tabular text-[9px] font-bold">{v}%</span>
+                <span className="tabular text-[9px] font-semibold">{v}%</span>
               </Ring>
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-[11px] font-semibold">{n}</p>
+                <p className="truncate text-[11px] font-medium">{n}</p>
                 <p className="text-[10px] text-slate-500">utilized</p>
               </div>
             </div>
@@ -281,7 +281,7 @@ export function ErpHR() {
         <div className="flex items-center gap-3">
           <Ring value={94} size={64} stroke={7} delay={200}>
             <div className="text-center leading-none">
-              <p className="tabular text-[13px] font-bold">
+              <p className="tabular text-[13px] font-semibold">
                 <CountUp to={386} delay={200} />
               </p>
               <p className="text-[8px] text-slate-500">of 412</p>
@@ -339,7 +339,7 @@ export function ErpHR() {
           ].map(([l, done], i) => (
             <div key={l as string} className="anim-rise flex items-center gap-2" style={d(450 + i * 100)}>
               {done ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> : <span className="h-3.5 w-3.5 rounded-full border-2 border-dashed border-amber-400" />}
-              <span className={done ? "text-slate-700" : "font-semibold text-slate-900"}>{l as string}</span>
+              <span className={done ? "text-slate-700" : "font-medium text-slate-900"}>{l as string}</span>
             </div>
           ))}
           <p className="tabular pt-1 text-[10px] text-slate-500">Net payable · BDT 1.08 Cr</p>
@@ -377,7 +377,7 @@ export function ErpAccess() {
                   state === "todo" && "border-dashed border-slate-300 bg-white"
                 )}
               >
-                <p className="truncate text-[11px] font-semibold">{s}</p>
+                <p className="truncate text-[11px] font-medium">{s}</p>
                 <p className="truncate text-[10px] text-slate-500">{who}</p>
               </div>
               {i < arr.length - 1 ? <span className="h-px w-3 shrink-0 bg-slate-300" aria-hidden="true" /> : null}
@@ -520,13 +520,13 @@ export function ErpAssets() {
         </div>
       </Panel>
       <Panel title="Book value" className="hidden @xl:flex" delay={160}>
-        <p className="tabular text-[18px] font-bold">
+        <p className="tabular text-[18px] font-semibold">
           <CountUp to={8.6} decimals={1} prefix="BDT " suffix=" Cr" delay={300} />
         </p>
         <p className="text-[10px] text-slate-500">after depreciation · FY26</p>
         <div className="mt-3 flex items-center gap-3">
           <Ring value={78} size={46} stroke={6} color="#2563EB" delay={400}>
-            <span className="tabular text-[9px] font-bold">78%</span>
+            <span className="tabular text-[9px] font-semibold">78%</span>
           </Ring>
           <p className="text-[10.5px] leading-snug text-slate-600">Utilisation across branches</p>
         </div>
@@ -540,7 +540,7 @@ export function ErpAssets() {
             ["Vehicle fitness", "Due in 12 days", "slate"],
           ].map(([n, w, tone], i) => (
             <div key={n} className="anim-rise rounded-md border border-slate-200/80 p-2" style={d(380 + i * 80)}>
-              <p className="truncate text-[10.5px] font-semibold">{n}</p>
+              <p className="truncate text-[10.5px] font-medium">{n}</p>
               <div className="mt-1">
                 <Status tone={tone as "amber" | "green" | "blue" | "slate"}>{w}</Status>
               </div>
@@ -562,7 +562,7 @@ export function ErpProcurement() {
           {steps.map((st, i) => (
             <li key={st} className="anim-rise" style={d(120 + i * 90)}>
               <div className={cn("h-1.5 rounded-full", i < 3 ? "bg-blue-600" : "bg-slate-200")} />
-              <p className={cn("mt-1 truncate text-[9.5px]", i < 3 ? "font-semibold" : "text-slate-500")}>{st}</p>
+              <p className={cn("mt-1 truncate text-[9.5px]", i < 3 ? "font-medium" : "text-slate-500")}>{st}</p>
             </li>
           ))}
         </ol>

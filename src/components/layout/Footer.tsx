@@ -61,7 +61,7 @@ export function Footer() {
 
             {/* Products */}
             <nav aria-label="Footer products" className="space-y-4 lg:col-span-3">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Products</h2>
+              <h2 className="text-xs font-medium uppercase tracking-wider text-slate-400">Products</h2>
               <ul className="space-y-2.5 text-sm">
                 {PRODUCTS.map((product) => (
                   <li key={product.slug}>
@@ -88,7 +88,7 @@ export function Footer() {
 
             {/* Company */}
             <nav aria-label="Footer company links" className="space-y-4 lg:col-span-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Company</h2>
+              <h2 className="text-xs font-medium uppercase tracking-wider text-slate-400">Company</h2>
               <ul className="space-y-2.5 text-sm">
                 {COMPANY_LINKS.map((link) => (
                   <li key={link.href}>
@@ -102,7 +102,7 @@ export function Footer() {
 
             {/* Contact */}
             <div className="space-y-4 lg:col-span-3">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">Contact</h2>
+              <h2 className="text-xs font-medium uppercase tracking-wider text-slate-400">Contact</h2>
               <ul className="space-y-3 text-sm text-slate-300">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-1 h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />

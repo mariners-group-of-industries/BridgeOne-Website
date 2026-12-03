@@ -44,7 +44,7 @@ export function DashboardShell({
       <aside className="hidden w-[52px] shrink-0 flex-col border-r border-slate-200/80 bg-white @2xl:flex @4xl:w-[184px]">
         <div className="flex h-12 items-center gap-2 border-b border-slate-200/80 px-3.5">
           <Image src="/app-icon.png" alt="" width={48} height={48} className="h-6 w-6" />
-          <span className="hidden text-[13px] font-bold tracking-tight @4xl:inline">
+          <span className="hidden text-[13px] font-semibold tracking-tight @4xl:inline">
             BridgeOne <span style={{ color: accent }}>{product}</span>
           </span>
         </div>
@@ -85,9 +85,9 @@ export function DashboardShell({
         </nav>
         <div className="hidden border-t border-slate-200/80 p-3 @4xl:block">
           <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-[10px] font-semibold text-white">AK</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-900 text-[10px] font-medium text-white">AK</span>
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[11px] font-semibold">Demo Admin</p>
+              <p className="truncate text-[11px] font-medium">Demo Admin</p>
               <p className="truncate text-[10px] text-slate-500">Head office</p>
             </div>
           </div>
@@ -98,7 +98,7 @@ export function DashboardShell({
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 bg-white px-4">
           <div className="min-w-0">
-            <p key={title} className="anim-rise truncate text-[13px] font-bold tracking-tight" style={{ animationDuration: "500ms" }}>
+            <p key={title} className="anim-rise truncate text-[13px] font-semibold tracking-tight" style={{ animationDuration: "500ms" }}>
               {title}
             </p>
             {subtitle && !compact ? <p className="hidden truncate text-[10px] text-slate-500 @lg:block">{subtitle}</p> : null}

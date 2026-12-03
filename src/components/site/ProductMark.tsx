@@ -22,7 +22,7 @@ export function ProductMark({ slug, size = 40, className }: { slug: ProductSlug;
       {m.label ? (
         <span
           className={cn(
-            "absolute -bottom-1.5 -right-1.5 rounded-md px-1 py-px font-mono text-[8px] font-bold leading-tight text-white",
+            "absolute -bottom-1.5 -right-1.5 rounded-md px-1 py-px font-mono text-[8px] font-semibold leading-tight text-white",
             slug === "erp" ? "bg-blue-600" : "bg-teal-600"
           )}
         >

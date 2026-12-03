@@ -30,10 +30,10 @@ export function ServicesSection() {
                   <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="text-lg font-semibold text-slate-900 group-hover:text-blue-700">{srv.title}</h3>
+                  <h3 className="text-lg font-medium text-slate-900 group-hover:text-blue-700">{srv.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{srv.shortDesc}</p>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold text-blue-700">
+                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-blue-700">
                   <span>Explore</span>
                 </div>
               </Link>

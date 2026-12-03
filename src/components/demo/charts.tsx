@@ -311,7 +311,7 @@ export function KpiCard({
         {icon ? <span className={dark ? "text-slate-500" : "text-slate-400"}>{icon}</span> : null}
       </div>
       <div className="mt-1.5 flex items-end justify-between gap-2">
-        <span className={cn("tabular text-lg font-bold leading-none tracking-tight", dark ? "text-white" : "text-slate-900")}>{value}</span>
+        <span className={cn("tabular text-lg font-semibold leading-none tracking-tight", dark ? "text-white" : "text-slate-900")}>{value}</span>
         {delta ? <Delta value={delta} tone={tone} /> : null}
       </div>
       {children}
@@ -324,7 +324,7 @@ export function Delta({ value, tone }: { value: string; tone: "up" | "down" | "n
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-semibold tabular",
+        "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[10px] font-medium tabular",
         tone === "up" && "bg-emerald-50 text-emerald-700",
         tone === "down" && "bg-rose-50 text-rose-700",
         tone === "neutral" && "bg-slate-100 text-slate-600"
@@ -350,7 +350,7 @@ const STATUS_STYLES = {
 
 export function Status({ tone, children }: { tone: keyof typeof STATUS_STYLES; children: ReactNode }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[10px] font-semibold ring-1 ring-inset", STATUS_STYLES[tone])}>
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-sm px-1.5 py-0.5 text-[10px] font-medium ring-1 ring-inset", STATUS_STYLES[tone])}>
       <span className="h-1 w-1 rounded-full bg-current" aria-hidden="true" />
       {children}
     </span>
@@ -360,7 +360,7 @@ export function Status({ tone, children }: { tone: keyof typeof STATUS_STYLES; c
 export function Avatar({ initials, color = "#2563EB", size = 22 }: { initials: string; color?: string; size?: number }) {
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-semibold text-white ring-2 ring-[#0a1222]"
+      className="inline-flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-2 ring-[#0a1222]"
       style={{ width: size, height: size, backgroundColor: color, fontSize: size * 0.4 }}
       aria-hidden="true"
     >

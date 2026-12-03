@@ -97,7 +97,7 @@ export function ProblemList({ items, accent = "#2563EB" }: { items: { title: str
           <span className="font-mono text-[13px]" style={{ color: accent }}>
             {String(i + 1).padStart(2, "0")}
           </span>
-          <h3 className="text-[17px] font-semibold text-slate-900">{p.title}</h3>
+          <h3 className="text-[17px] font-medium text-slate-900">{p.title}</h3>
           <p className="col-start-2 text-[15px] leading-relaxed text-slate-600 sm:col-start-3">{p.description}</p>
         </li>
       ))}
@@ -115,7 +115,7 @@ export function CapabilityGrid({ items, accent = "#2563EB", dark = false }: { it
             <Check className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <h3 className={cn("text-[16.5px] font-semibold", dark ? "text-white" : "text-slate-900")}>{c.title}</h3>
+            <h3 className={cn("text-[16.5px] font-medium", dark ? "text-white" : "text-slate-900")}>{c.title}</h3>
             <p className={cn("mt-1.5 text-[14.5px] leading-relaxed", dark ? "text-slate-400" : "text-slate-600")}>{c.description}</p>
           </div>
         </article>
@@ -131,10 +131,10 @@ export function ProcessTimeline({ steps }: { steps: { step: string; title: strin
       {steps.map((s) => (
         <li key={s.step} data-reveal="" className="flex flex-col bg-white p-6">
           <span className="font-mono text-[12px] text-blue-700">{s.step}</span>
-          <h3 className="mt-3 text-[17px] font-semibold text-slate-900">{s.title}</h3>
+          <h3 className="mt-3 text-[17px] font-medium text-slate-900">{s.title}</h3>
           <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600">{s.description}</p>
           <p className="mt-auto pt-4 text-[12.5px] text-slate-500">
-            <span className="font-semibold text-slate-700">Output:</span> {s.deliverable}
+            <span className="font-medium text-slate-700">Output:</span> {s.deliverable}
           </p>
         </li>
       ))}

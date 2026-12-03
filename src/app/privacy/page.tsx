@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
               body: (
                 <p>
                   For questions regarding data protection, please contact our compliance desk at{" "}
-                  <a href="mailto:info@brg1.io" className="font-semibold text-blue-700 underline underline-offset-2">
+                  <a href="mailto:info@brg1.io" className="font-medium text-blue-700 underline underline-offset-2">
                     info@brg1.io
                   </a>
                   .

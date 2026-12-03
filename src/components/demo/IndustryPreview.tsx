@@ -17,7 +17,7 @@ export function IndustryPreview({ industry }: { industry: IndustrySolution }) {
           <div key={k.label} className="anim-rise rounded-xl border border-slate-200/90 bg-white p-2.5" style={d(i * 80)}>
             <p className="truncate text-[10.5px] text-slate-500">{k.label}</p>
             <div className="mt-1 flex items-end justify-between gap-1">
-              <span className="tabular truncate text-[15px] font-bold tracking-tight">{k.value}</span>
+              <span className="tabular truncate text-[15px] font-semibold tracking-tight">{k.value}</span>
               {k.delta ? <Delta value={k.delta} tone={k.tone === "down" ? "down" : k.tone === "up" ? "up" : "neutral"} /> : null}
             </div>
           </div>
@@ -36,7 +36,7 @@ export function IndustryPreview({ industry }: { industry: IndustrySolution }) {
 }
 
 function Title({ children }: { children: React.ReactNode }) {
-  return <p className="mb-3 text-[11.5px] font-semibold text-slate-700">{children}</p>;
+  return <p className="mb-3 text-[11.5px] font-medium text-slate-700">{children}</p>;
 }
 
 function Production() {
@@ -53,7 +53,7 @@ function Production() {
           <div key={l} className="flex min-w-0 flex-1 items-center gap-1.5">
             <div className="anim-rise min-w-0 flex-1 rounded-lg border border-slate-200 p-2" style={d(300 + i * 120)}>
               <p className="truncate text-[10px] text-slate-500">{l}</p>
-              <p className="tabular text-[14px] font-bold" style={{ color: c }}>
+              <p className="tabular text-[14px] font-semibold" style={{ color: c }}>
                 {v.toLocaleString("en-US")}
               </p>
             </div>
@@ -115,7 +115,7 @@ function Accounts() {
           <div key={n} className="anim-rise grid grid-cols-[1fr_auto_auto] items-center gap-3 py-2" style={d(300 + i * 90)}>
             <span className="truncate text-[12px] font-medium">{n}</span>
             <Status tone={t}>{s}</Status>
-            <span className="tabular w-16 text-right text-[11px] font-semibold">{v}</span>
+            <span className="tabular w-16 text-right text-[11px] font-medium">{v}</span>
           </div>
         ))}
       </div>
@@ -182,7 +182,7 @@ function Funnel() {
           <div key={n} className="flex items-center gap-3">
             <span className="w-16 shrink-0 text-[11px] text-slate-500">{n}</span>
             <div className="h-6 flex-1">
-              <div className="anim-grow-x flex h-full items-center rounded-md bg-teal-600 px-2 text-[10px] font-semibold text-white" style={{ width: `${v}%`, ...d(300 + i * 110) }}>
+              <div className="anim-grow-x flex h-full items-center rounded-md bg-teal-600 px-2 text-[10px] font-medium text-white" style={{ width: `${v}%`, ...d(300 + i * 110) }}>
                 <span className="tabular">{v}</span>
               </div>
             </div>

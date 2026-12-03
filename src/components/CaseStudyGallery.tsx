@@ -28,7 +28,7 @@ export function CaseStudyGallery() {
               </div>
               <div className="space-y-3 p-6">
                 <span
-                  className="rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  className="rounded-full px-2.5 py-0.5 text-xs font-medium"
                   style={{
                     backgroundColor: `${product.accentHex}14`,
                     color: product.accentHex,
@@ -36,7 +36,7 @@ export function CaseStudyGallery() {
                 >
                   {product.category}
                 </span>
-                <h2 className="text-2xl font-semibold text-slate-900">{product.name}</h2>
+                <h2 className="text-2xl font-medium text-slate-900">{product.name}</h2>
                 <p className="text-sm leading-relaxed text-slate-600">{product.overview}</p>
               </div>
             </div>

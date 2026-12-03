@@ -62,7 +62,7 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-blue-700">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-medium text-blue-700">
                     Explore service
                   </span>
                 </div>

@@ -27,7 +27,7 @@ export function ClientProjects({ compact = false }: { compact?: boolean }) {
                   <Globe className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] font-semibold text-slate-900">{p.domain}</span>
+                  <span className="block truncate text-[15px] font-medium text-slate-900">{p.domain}</span>
                   <span className="block text-[12.5px] text-slate-500">Live website</span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-slate-900" />
@@ -52,7 +52,7 @@ export function ClientProjects({ compact = false }: { compact?: boolean }) {
                   <Smartphone className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[15px] font-semibold text-slate-900">{a.name}</span>
+                  <span className="block truncate text-[15px] font-medium text-slate-900">{a.name}</span>
                   <span className="block text-[12.5px] text-slate-500">Mobile app</span>
                 </span>
               </>

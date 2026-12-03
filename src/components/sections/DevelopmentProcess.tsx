@@ -35,7 +35,7 @@ export function DevelopmentProcess() {
                     }`}
                 >
                   <div>
-                    <div className="border-b border-slate-100 pb-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-500">
+                    <div className="border-b border-slate-100 pb-3 text-[11px] font-medium uppercase tracking-[0.1em] text-slate-500">
                       Step {item.step}
                     </div>
                     <h3 className="mt-5 text-xl font-medium tracking-tight text-[#0A0A0F]">{item.title}</h3>
@@ -50,7 +50,7 @@ export function DevelopmentProcess() {
 
         <div className="mt-8 text-center text-sm text-slate-700">
           <span>Prefer to talk first? </span>
-          <a href={COMPANY_INFO.phoneHref} className="font-semibold text-violet-700 underline underline-offset-4 hover:text-violet-900">
+          <a href={COMPANY_INFO.phoneHref} className="font-medium text-violet-700 underline underline-offset-4 hover:text-violet-900">
             {COMPANY_INFO.phone}
           </a>
         </div>

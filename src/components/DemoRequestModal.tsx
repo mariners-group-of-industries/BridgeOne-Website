@@ -99,7 +99,7 @@ export function DemoRequestModal({
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-6 py-5 text-slate-900">
           <div>
-            <h2 id={titleId} className="text-lg font-semibold tracking-tight text-slate-900">
+            <h2 id={titleId} className="text-lg font-medium tracking-tight text-slate-900">
               Request a Demo
             </h2>
           </div>
@@ -119,10 +119,10 @@ export function DemoRequestModal({
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="text-xl font-semibold text-slate-900">Demo Request Confirmed</h3>
+              <h3 className="text-xl font-medium text-slate-900">Demo Request Confirmed</h3>
               <p className="mx-auto max-w-sm text-sm leading-relaxed text-slate-600">
-                Thank you, <span className="font-semibold text-slate-900">{name}</span>. Our team will reach out
-                shortly to schedule your <span className="font-semibold text-blue-700">{selectedSuite}</span>{" "}
+                Thank you, <span className="font-medium text-slate-900">{name}</span>. Our team will reach out
+                shortly to schedule your <span className="font-medium text-blue-700">{selectedSuite}</span>{" "}
                 walkthrough.
               </p>
               <div className="pt-2">
@@ -144,7 +144,7 @@ export function DemoRequestModal({
               )}
 
               <fieldset className="space-y-2">
-                <legend className="text-xs font-semibold text-slate-700">Platform or Service</legend>
+                <legend className="text-xs font-medium text-slate-700">Platform or Service</legend>
                 <div className="flex flex-wrap gap-2">
                   {PRODUCT_OPTIONS.map((suite) => {
                     const selected = selectedSuite === suite;
@@ -181,7 +181,7 @@ export function DemoRequestModal({
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label htmlFor="demo-name" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="demo-name" className="block text-xs font-medium text-slate-700">
                     Full Name <span className="text-red-700">*</span>
                   </label>
                   <Input
@@ -195,7 +195,7 @@ export function DemoRequestModal({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="demo-company" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="demo-company" className="block text-xs font-medium text-slate-700">
                     Company Name
                   </label>
                   <Input
@@ -211,7 +211,7 @@ export function DemoRequestModal({
 
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label htmlFor="demo-phone" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="demo-phone" className="block text-xs font-medium text-slate-700">
                     Phone / WhatsApp <span className="text-red-700">*</span>
                   </label>
                   <Input
@@ -225,7 +225,7 @@ export function DemoRequestModal({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="demo-email" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="demo-email" className="block text-xs font-medium text-slate-700">
                     Work Email
                   </label>
                   <Input

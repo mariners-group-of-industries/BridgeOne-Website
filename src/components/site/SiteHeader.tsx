@@ -248,10 +248,10 @@ function ProductsPanel() {
               <ProductMark slug={p.slug} size={40} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <Link href={p.href} className="text-[15px] font-semibold text-slate-900 after:absolute after:inset-0 after:rounded-2xl">
+                  <Link href={p.href} className="text-[15px] font-medium text-slate-900 after:absolute after:inset-0 after:rounded-2xl">
                     {p.label}
                   </Link>
-                  {i < 2 ? <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700">Flagship</span> : null}
+                  {i < 2 ? <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-blue-700">Flagship</span> : null}
                 </div>
                 <p className="mt-1 text-[13px] leading-snug text-slate-600">{p.description}</p>
                 <a
@@ -275,7 +275,7 @@ function ProductsPanel() {
             Four live platforms engineered and operated by BridgeOne — from enterprise operations to community products.
           </p>
         </div>
-        <Link href="/products" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800">
+        <Link href="/products" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800">
           View all products
         </Link>
       </div>
@@ -310,7 +310,7 @@ function SolutionsPanel() {
             <span className="block text-[12.5px] text-slate-500">{f.description}</span>
           </Link>
         ))}
-        <Link href="/solutions" className="mx-4 mb-3 mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800">
+        <Link href="/solutions" className="mx-4 mb-3 mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800">
           All solutions
         </Link>
       </div>
@@ -333,7 +333,7 @@ function ServicesPanel() {
         <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
           The same team that builds BridgeOne ERP and CRM builds custom software, web and mobile products for clients.
         </p>
-        <Link href="/services" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800">
+        <Link href="/services" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800">
           All services
         </Link>
       </div>
@@ -346,7 +346,7 @@ function ResourcesPanel() {
     <div className="grid grid-cols-3 gap-1 p-3">
       {RESOURCE_NAV.map((r) => (
         <Link key={r.href} href={r.href} className="rounded-xl p-4 transition-colors hover:bg-slate-50">
-          <span className="block text-[15px] font-semibold text-slate-900">{r.label}</span>
+          <span className="block text-[15px] font-medium text-slate-900">{r.label}</span>
           <span className="mt-1 block text-[13px] text-slate-600">{r.description}</span>
         </Link>
       ))}
@@ -371,7 +371,7 @@ function MobileNav() {
               type="button"
               aria-expanded={open === s.label}
               onClick={() => setOpen((o) => (o === s.label ? null : s.label))}
-              className="flex min-h-[52px] w-full items-center justify-between text-left text-[17px] font-semibold text-slate-900"
+              className="flex min-h-[52px] w-full items-center justify-between text-left text-[17px] font-medium text-slate-900"
             >
               {s.label}
               <ChevronDown className={cn("h-4 w-4 text-slate-500 transition-transform", open === s.label && "rotate-180")} aria-hidden="true" />
@@ -390,12 +390,12 @@ function MobileNav() {
           </li>
         ))}
         <li>
-          <Link href="/about" className="flex min-h-[52px] items-center text-[17px] font-semibold text-slate-900">
+          <Link href="/about" className="flex min-h-[52px] items-center text-[17px] font-medium text-slate-900">
             About
           </Link>
         </li>
         <li>
-          <Link href="/contact" className="flex min-h-[52px] items-center text-[17px] font-semibold text-slate-900">
+          <Link href="/contact" className="flex min-h-[52px] items-center text-[17px] font-medium text-slate-900">
             Contact
           </Link>
         </li>

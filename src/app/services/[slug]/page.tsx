@@ -92,7 +92,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               Why it matters
             </h2>
             <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6">
-              <h3 className="text-[15px] font-semibold text-slate-900">Deliverables</h3>
+              <h3 className="text-[15px] font-medium text-slate-900">Deliverables</h3>
               <ul className="mt-4 space-y-2.5">
                 {s.deliverables.map((d) => (
                   <li key={d} className="flex items-start gap-2.5 text-[14.5px] text-slate-700">
@@ -101,7 +101,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-              <h3 className="mt-6 text-[15px] font-semibold text-slate-900">Typical stack</h3>
+              <h3 className="mt-6 text-[15px] font-medium text-slate-900">Typical stack</h3>
               <ul className="mt-3 flex flex-wrap gap-1.5">
                 {s.techStack.map((t) => (
                   <li key={t} className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[12px] text-slate-600">
@@ -115,7 +115,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             {s.businessBenefits.map((b, i) => (
               <article key={b.title} data-reveal="" className="card rounded-2xl p-6">
                 <span className="font-mono text-[12px] text-blue-700">0{i + 1}</span>
-                <h3 className="mt-2 text-[17px] font-semibold text-slate-900">{b.title}</h3>
+                <h3 className="mt-2 text-[17px] font-medium text-slate-900">{b.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{b.description}</p>
               </article>
             ))}
@@ -138,7 +138,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <Link key={p.slug} href={`/products/${p.slug}`} className="card card-interactive group flex items-start gap-4 rounded-2xl p-5">
                 <ProductMark slug={p.slug} size={40} />
                 <span>
-                  <span className="flex items-center gap-1.5 text-[16px] font-semibold text-slate-900">
+                  <span className="flex items-center gap-1.5 text-[16px] font-medium text-slate-900">
                     {p.name}
                   </span>
                   <span className="mt-1 block text-[14px] text-slate-600">{p.tagline}</span>
@@ -156,7 +156,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             <h2 id="sfaq-heading" className="t-section text-slate-900">
               Common questions
             </h2>
-            <h3 className="mt-8 text-[14px] font-semibold text-slate-900">Other services</h3>
+            <h3 className="mt-8 text-[14px] font-medium text-slate-900">Other services</h3>
             <ul className="mt-3 space-y-1">
               {others.map((o) => (
                 <li key={o.slug}>

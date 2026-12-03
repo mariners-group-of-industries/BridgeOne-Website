@@ -70,14 +70,14 @@ export function WhySection() {
                 </span>
               ))}
               <span className="h-px w-6 bg-blue-300" />
-              <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white">Ledger</span>
+              <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-white">Ledger</span>
             </div>
           </Tile>
 
           <Tile className="lg:col-span-4" icon={Languages} title="User-friendly workflows" body="Clear interfaces for daily operators on desktop and mobile, with Bangla and English support where products need it.">
             <div className="mt-5 flex justify-center" aria-hidden="true">
               <span className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[12px]">
-                <span className="rounded-lg bg-white px-3 py-1 font-semibold text-slate-900 shadow-sm">English</span>
+                <span className="rounded-lg bg-white px-3 py-1 font-medium text-slate-900 shadow-sm">English</span>
                 <span className="px-3 py-1 text-slate-500">বাংলা</span>
               </span>
             </div>
@@ -87,7 +87,7 @@ export function WhySection() {
             <ol className="mt-5 flex items-center justify-between text-[11px] text-slate-500" aria-hidden="true">
               {["Discover", "Design", "Engineer", "Validate", "Evolve"].map((s, i) => (
                 <li key={s} className="flex flex-col items-center gap-1.5">
-                  <span className={cn("flex h-6 w-6 items-center justify-center rounded-sm text-[10px] font-bold", i === 4 ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600")}>
+                  <span className={cn("flex h-6 w-6 items-center justify-center rounded-sm text-[10px] font-semibold", i === 4 ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-600")}>
                     {i === 4 ? <RefreshCw className="h-3 w-3" /> : i + 1}
                   </span>
                   {s}

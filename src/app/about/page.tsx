@@ -53,7 +53,7 @@ export default function AboutPage() {
             </div>
           </article>
           <article data-reveal="" className="card rounded-3xl p-8 sm:p-10">
-            <p className="t-card !text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] !font-semibold !leading-snug text-slate-900">{COMPANY_INFO.supportingDescription}</p>
+            <p className="t-card !text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] !font-medium !leading-snug text-slate-900">{COMPANY_INFO.supportingDescription}</p>
             <p className="mt-5 text-[15.5px] leading-relaxed text-slate-600">
               Operating four active platforms across distinct industries gives our engineers continuous feedback from real operators — and that
               experience informs every custom and enterprise system we deliver.
@@ -68,7 +68,7 @@ export default function AboutPage() {
           {DIFFERENTIATORS.map((d, i) => (
             <li key={d.title} data-reveal="" className="bg-white p-7">
               <span className="font-mono text-[12px] text-blue-700">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-3 text-[17px] font-semibold text-slate-900">{d.title}</h3>
+              <h3 className="mt-3 text-[17px] font-medium text-slate-900">{d.title}</h3>
               <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{d.description}</p>
             </li>
           ))}
@@ -100,7 +100,7 @@ export default function AboutPage() {
               const I = Icon as typeof MapPin;
               return (
                 <div key={label as string} className="card rounded-2xl p-5">
-                  <dt className="flex items-center gap-2 text-[12.5px] font-semibold uppercase tracking-wider text-slate-500">
+                  <dt className="flex items-center gap-2 text-[12.5px] font-medium uppercase tracking-wider text-slate-500">
                     <I className="h-4 w-4 text-blue-600" aria-hidden="true" />
                     {label as string}
                   </dt>

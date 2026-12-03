@@ -131,7 +131,7 @@ export function ProductGallery({
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5">
             <div>
-              <div className="text-sm font-semibold text-slate-900">{productName}</div>
+              <div className="text-sm font-medium text-slate-900">{productName}</div>
               <div className="text-xs text-slate-500">{activeShot.label}</div>
             </div>
             <button

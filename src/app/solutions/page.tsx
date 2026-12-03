@@ -65,7 +65,7 @@ export default function SolutionsPage() {
                   <Icon3D name={IND_ICON[i.icon]} size={48} className="-ml-1" />
                   <h3 className="t-card mt-4 text-slate-900">{i.name}</h3>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{i.headline}</p>
-                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-blue-700">
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-medium text-blue-700">
                     View solution
                   </span>
                 </Link>
@@ -81,9 +81,9 @@ export default function SolutionsPage() {
           {FUNCTION_NAV.map((f) => (
             <li key={f.label}>
               <Link href={f.href} className="group flex h-full flex-col bg-white p-6 transition-colors hover:bg-slate-50">
-                <span className="text-[16.5px] font-semibold text-slate-900">{f.label}</span>
+                <span className="text-[16.5px] font-medium text-slate-900">{f.label}</span>
                 <span className="mt-1 text-[14px] text-slate-600">{f.description}</span>
-                <span className="mt-4 inline-flex items-center gap-1 text-[13.5px] font-semibold text-blue-700">
+                <span className="mt-4 inline-flex items-center gap-1 text-[13.5px] font-medium text-blue-700">
                   {f.href.includes("crm") ? "BridgeOne CRM" : "BridgeOne ERP"}
                 </span>
               </Link>

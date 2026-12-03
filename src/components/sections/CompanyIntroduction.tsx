@@ -41,7 +41,7 @@ export function CompanyIntroduction() {
       <div className="container-enterprise">
         {/* Clean BridgeOne real platform bar (zero fake client logos) */}
         <div className="mb-16 border-b border-slate-100 pb-10 text-center">
-          <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+          <p className="mb-6 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
             Four Live Software Platforms Engineered by BridgeOne
           </p>
           <div className="mx-auto grid max-w-4xl grid-cols-2 items-center gap-6 sm:grid-cols-4">
@@ -49,7 +49,7 @@ export function CompanyIntroduction() {
               <Link
                 key={product.slug}
                 href={`/products/${product.slug}`}
-                className="group flex items-center justify-center gap-2.5 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-violet-700"
+                className="group flex items-center justify-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-violet-700"
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md p-0.5 ${
@@ -135,7 +135,7 @@ export function CompanyIntroduction() {
                       <Icon className="h-14 w-14 text-[#1E1B4B] transition-transform duration-300 group-hover:scale-105" strokeWidth={1.3} aria-hidden="true" />
                     </div>
                     <div className="px-2.5 pb-4 pt-5">
-                      <h3 className="text-lg font-semibold tracking-tight text-[#0A0A0F] group-hover:text-violet-700">
+                      <h3 className="text-lg font-medium tracking-tight text-[#0A0A0F] group-hover:text-violet-700">
                         {card.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.description}</p>

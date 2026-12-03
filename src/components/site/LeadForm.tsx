@@ -126,7 +126,7 @@ export function LeadForm({ variant = "demo", defaultInterest, defaultMessage = "
         <h3 className="t-card text-slate-900">Request received</h3>
         <p className="max-w-sm text-[15px] text-slate-600">
           Thank you, {values.name.split(" ")[0]}. Our team will contact you about{" "}
-          <span className="font-semibold text-slate-900">{values.interest}</span> during working hours ({COMPANY_INFO.hours}).
+          <span className="font-medium text-slate-900">{values.interest}</span> during working hours ({COMPANY_INFO.hours}).
         </p>
         {onDone ? (
           <button type="button" onClick={onDone} className="btn btn-secondary mt-2">

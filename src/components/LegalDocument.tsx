@@ -33,8 +33,8 @@ export function LegalDocument({ title, summary, updated, sections }: LegalDocume
           <div className="card divide-y divide-slate-200 p-2 sm:p-4">
             {sections.map((section, idx) => (
               <section key={section.title} className="space-y-2 p-5 sm:p-6">
-                <h2 className="flex items-center gap-3 text-lg font-semibold text-slate-900">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-semibold text-blue-700">
+                <h2 className="flex items-center gap-3 text-lg font-medium text-slate-900">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-xs font-medium text-blue-700">
                     {idx + 1}
                   </span>
                   <span>{section.title}</span>

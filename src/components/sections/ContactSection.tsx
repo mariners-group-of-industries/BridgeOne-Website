@@ -148,7 +148,7 @@ export function ContactSection() {
                     href={COMPANY_INFO.phoneHref}
                     className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 transition-colors hover:bg-white/10"
                   >
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
                       Call Us At:
                     </div>
                     <div className="mt-1 text-sm font-medium text-white">{COMPANY_INFO.phone}</div>
@@ -157,7 +157,7 @@ export function ContactSection() {
                     href={`mailto:${COMPANY_INFO.email}`}
                     className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 transition-colors hover:bg-white/10"
                   >
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
                       Email Us:
                     </div>
                     <div className="mt-1 text-sm font-medium text-white">{COMPANY_INFO.email}</div>
@@ -172,11 +172,11 @@ export function ContactSection() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                       <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">Inquiry Saved</p>
-                    <h3 className="text-2xl font-semibold text-[#0A0A0F]">Thank You for Reaching Out</h3>
+                    <p className="text-xs font-medium uppercase tracking-wider text-emerald-700">Inquiry Saved</p>
+                    <h3 className="text-2xl font-medium text-[#0A0A0F]">Thank You for Reaching Out</h3>
                     <p className="max-w-md text-sm leading-relaxed text-slate-600">
                       We have received your request regarding{" "}
-                      <span className="font-semibold text-[#0A0A0F]">{interest}</span>. Our engineering desk will
+                      <span className="font-medium text-[#0A0A0F]">{interest}</span>. Our engineering desk will
                       follow up via email or phone.
                     </p>
                     <button
@@ -232,7 +232,7 @@ export function ContactSection() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="home-name" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      <label htmlFor="home-name" className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">
                         Full Name <span className="text-red-600">*</span>
                       </label>
                       <Input
@@ -249,7 +249,7 @@ export function ContactSection() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="space-y-1.5">
-                        <label htmlFor="home-phone" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <label htmlFor="home-phone" className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">
                           Phone <span className="text-red-600">*</span>
                         </label>
                         <Input
@@ -264,7 +264,7 @@ export function ContactSection() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label htmlFor="home-email" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <label htmlFor="home-email" className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">
                           Business Email <span className="text-red-600">*</span>
                         </label>
                         <Input
@@ -282,7 +282,7 @@ export function ContactSection() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div className="space-y-1.5">
-                        <label htmlFor="home-company" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <label htmlFor="home-company" className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">
                           Company Name
                         </label>
                         <Input
@@ -296,7 +296,7 @@ export function ContactSection() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label htmlFor="home-interest" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                        <label htmlFor="home-interest" className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">
                           Subject
                         </label>
                         <select
@@ -315,7 +315,7 @@ export function ContactSection() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="home-description" className="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      <label htmlFor="home-description" className="block text-[11px] font-medium uppercase tracking-wider text-slate-500">
                         Message
                       </label>
                       <Textarea

@@ -19,11 +19,11 @@ export function MegaMenu({ pathname, onClose }: MegaMenuProps) {
     >
       <div className="rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-[var(--shadow-menu)]">
         <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-          <span className="text-xs font-semibold text-slate-900">BridgeOne Platforms</span>
+          <span className="text-xs font-medium text-slate-900">BridgeOne Platforms</span>
           <Link
             href="/products"
             onClick={onClose}
-            className="group inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition-colors hover:text-violet-700"
+            className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 transition-colors hover:text-violet-700"
           >
             <span>All Products</span>
           </Link>
@@ -64,7 +64,7 @@ export function MegaMenu({ pathname, onClose }: MegaMenuProps) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold tracking-tight text-slate-900 group-hover:text-blue-700">
+                    <span className="text-sm font-medium tracking-tight text-slate-900 group-hover:text-blue-700">
                       {product.name}
                     </span>
                     <span

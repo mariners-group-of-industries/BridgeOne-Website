@@ -20,7 +20,7 @@ export function ContactInfo() {
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[12px] font-semibold uppercase tracking-wider text-slate-500">{r.label}</p>
+              <p className="text-[12px] font-medium uppercase tracking-wider text-slate-500">{r.label}</p>
               {r.href ? (
                 <a href={r.href} className="mt-0.5 block text-[15px] font-medium text-slate-900 hover:text-blue-700" {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                   {r.value}

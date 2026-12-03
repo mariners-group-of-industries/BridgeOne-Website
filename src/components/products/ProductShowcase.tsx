@@ -94,8 +94,8 @@ export function ProductShowcase() {
                 {/* Header strip inside pastel card */}
                 <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-base font-semibold text-slate-900">{product.index}</span>
-                    <span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-800">
+                    <span className="text-base font-medium text-slate-900">{product.index}</span>
+                    <span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-slate-800">
                       {product.category}
                     </span>
                     <span className="rounded-full bg-white/60 px-3 py-1 text-[11px] font-medium text-slate-700">
@@ -134,7 +134,7 @@ export function ProductShowcase() {
                         <button
                           type="button"
                           onClick={() => setExpandedShot({ product, shot: desktopShot })}
-                          className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-xs hover:bg-slate-50 cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-800 shadow-xs hover:bg-slate-50 cursor-pointer"
                         >
                           <Maximize2 className="h-3 w-3" aria-hidden="true" />
                           <span>Expand</span>
@@ -186,7 +186,7 @@ export function ProductShowcase() {
                     <div>
                       <h3
                         id={`product-heading-${product.slug}`}
-                        className="text-3xl font-semibold tracking-tight text-[#0A0A0F] sm:text-4xl"
+                        className="text-3xl font-medium tracking-tight text-[#0A0A0F] sm:text-4xl"
                       >
                         {product.name}
                       </h3>
@@ -195,14 +195,14 @@ export function ProductShowcase() {
 
                     <div className="space-y-4 border-l-2 border-slate-900/20 pl-4">
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                        <div className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                           Overview
                         </div>
                         <p className="mt-1 text-sm leading-relaxed text-slate-800">{product.positioning}</p>
                       </div>
 
                       <div>
-                        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+                        <div className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                           Confirmed Capabilities
                         </div>
                         <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
@@ -275,7 +275,7 @@ export function ProductShowcase() {
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl">
             <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5">
               <div>
-                <div className="text-sm font-semibold text-slate-900">{expandedShot.product.name}</div>
+                <div className="text-sm font-medium text-slate-900">{expandedShot.product.name}</div>
                 <div className="text-xs text-slate-500">{expandedShot.shot.label}</div>
               </div>
               <button

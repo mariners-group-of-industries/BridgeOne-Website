@@ -44,7 +44,7 @@ export function PortfolioSection() {
                       ["Corrugated box line", "Printing & Packaging", 41, false],
                     ].map(([t, s, p, on]) => (
                       <div key={t as string} className={cn("rounded-xl border bg-white p-2.5", on ? "border-emerald-300 ring-2 ring-emerald-600/10" : "border-slate-200")}>
-                        <p className="truncate text-[11.5px] font-semibold">{t as string}</p>
+                        <p className="truncate text-[11.5px] font-medium">{t as string}</p>
                         <p className="text-[10px] text-slate-500">{s as string}</p>
                         <div className="mt-2 h-1 overflow-hidden rounded-full bg-emerald-100">
                           <div className="h-full rounded-full bg-[#008652]" style={{ width: `${p}%` }} />
@@ -54,12 +54,12 @@ export function PortfolioSection() {
                     ))}
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-white p-3">
-                    <p className="text-[12px] font-semibold">Packaging unit expansion</p>
+                    <p className="text-[12px] font-medium">Packaging unit expansion</p>
                     <p className="text-[10px] text-slate-500">Demo project · 24-month term · entry from BDT 5,000</p>
                     <ol className="mt-3 space-y-2">
                       {LIFECYCLE.map((l, i) => (
                         <li key={l} className="flex items-center gap-2 text-[10.5px]">
-                          <span className={cn("flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold", i < 3 ? "bg-[#008652] text-white" : "border border-dashed border-slate-300 text-slate-400")}>{i + 1}</span>
+                          <span className={cn("flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-semibold", i < 3 ? "bg-[#008652] text-white" : "border border-dashed border-slate-300 text-slate-400")}>{i + 1}</span>
                           <span className={i < 3 ? "text-slate-800" : "text-slate-500"}>{l}</span>
                         </li>
                       ))}
@@ -103,7 +103,7 @@ export function PortfolioSection() {
                     <EyeOff className="h-3.5 w-3.5" />
                   </span>
                   <div className="leading-tight">
-                    <p className="font-mono text-[10.5px] font-semibold">Biodata #MS-2214</p>
+                    <p className="font-mono text-[10.5px] font-medium">Biodata #MS-2214</p>
                     <p className="flex items-center gap-1 text-[10px] text-emerald-700">
                       <BadgeCheck className="h-3 w-3" />
                       Manually verified

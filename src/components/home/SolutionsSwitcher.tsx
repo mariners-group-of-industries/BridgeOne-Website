@@ -76,7 +76,7 @@ export function SolutionsSwitcher() {
 
         <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${idx}`} className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div key={ind.slug} className="anim-rise lg:col-span-5">
-            <h3 className="mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-[28px]">{ind.headline}</h3>
+            <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-[28px]">{ind.headline}</h3>
             <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">{ind.summary}</p>
 
             <div className="mt-6 space-y-2.5">
@@ -84,14 +84,14 @@ export function SolutionsSwitcher() {
                 <div key={m.name} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-3.5">
                   <span
                     className={cn(
-                      "mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold",
+                      "mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold",
                       m.product === "ERP" ? "bg-blue-50 text-blue-700" : m.product === "CRM" ? "bg-teal-50 text-teal-700" : "bg-slate-100 text-slate-700"
                     )}
                   >
                     {m.product === "Service" ? "SVC" : m.product}
                   </span>
                   <div>
-                    <p className="text-[14.5px] font-semibold text-slate-900">{m.name}</p>
+                    <p className="text-[14.5px] font-medium text-slate-900">{m.name}</p>
                     <p className="text-[13.5px] text-slate-600">{m.description}</p>
                   </div>
                 </div>

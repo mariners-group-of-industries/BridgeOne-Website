@@ -75,7 +75,7 @@ export function ProductEcosystem() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-semibold text-white">{product.name}</h3>
+                    <h3 className="mt-3 text-lg font-medium text-white">{product.name}</h3>
                     <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
                       {product.tagline}
                     </p>
@@ -99,7 +99,7 @@ export function ProductEcosystem() {
 
             <div className="space-y-5 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="rounded-full bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
+                <span className="rounded-full bg-violet-500/15 px-3 py-1 text-xs font-medium text-violet-300">
                   {selected.category}
                 </span>
                 <a
@@ -113,7 +113,7 @@ export function ProductEcosystem() {
                 </a>
               </div>
 
-              <h3 className="text-2xl font-semibold text-white sm:text-3xl">{selected.name}</h3>
+              <h3 className="text-2xl font-medium text-white sm:text-3xl">{selected.name}</h3>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-base">{selected.overview}</p>
 
               <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">

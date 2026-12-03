@@ -121,7 +121,7 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                       <span className="min-w-0">
-                        <span className={cn("block text-[14.5px] font-semibold", isActive ? "text-slate-900" : "text-slate-600")}>{s.title}</span>
+                        <span className={cn("block text-[14.5px] font-medium", isActive ? "text-slate-900" : "text-slate-600")}>{s.title}</span>
                         <span className={cn("grid transition-[grid-template-rows] duration-300", isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                           <span className="overflow-hidden text-[13.5px] leading-relaxed text-slate-600">{s.body}</span>
                         </span>
@@ -151,7 +151,7 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-600 text-white">
                   <current.icon className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
-                <span className="text-[13px] font-semibold text-slate-800">{current.toast}</span>
+                <span className="text-[13px] font-medium text-slate-800">{current.toast}</span>
               </div>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-3">

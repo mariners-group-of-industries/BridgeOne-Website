@@ -88,7 +88,7 @@ export function AccordionTrigger({ className, children, ...props }: React.Button
         aria-controls={contentId}
         onClick={() => accCtx.toggleItem(itemCtx.value)}
         className={cn(
-          "flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-semibold text-slate-900 transition-colors hover:text-blue-700 sm:text-base cursor-pointer",
+          "flex w-full items-center justify-between gap-4 p-5 text-left text-sm font-medium text-slate-900 transition-colors hover:text-blue-700 sm:text-base cursor-pointer",
           isOpen && "text-blue-700",
           className
         )}

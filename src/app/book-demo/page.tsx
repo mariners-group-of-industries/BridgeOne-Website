@@ -47,7 +47,7 @@ export default function BookDemoPage() {
           </div>
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-3xl border border-slate-200 bg-white p-6">
-              <h2 className="text-[17px] font-semibold text-slate-900">What to expect</h2>
+              <h2 className="text-[17px] font-medium text-slate-900">What to expect</h2>
               <ol className="mt-5 space-y-5">
                 {EXPECT.map((e, i) => {
 
@@ -55,7 +55,7 @@ export default function BookDemoPage() {
                     <li key={e.title} className="flex gap-4">
                       <Icon3D name={e.icon} size={38} />
                       <div>
-                        <p className="text-[15px] font-semibold text-slate-900">
+                        <p className="text-[15px] font-medium text-slate-900">
                           <span className="mr-1.5 font-mono text-[12px] text-blue-700">0{i + 1}</span>
                           {e.title}
                         </p>

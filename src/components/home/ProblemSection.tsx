@@ -141,7 +141,7 @@ export function ProblemSection() {
             <div data-hub-glow className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden="true" />
             <div data-hub className="relative flex h-28 w-28 flex-col items-center justify-center rounded-3xl border border-blue-500/40 bg-[#0B1530] shadow-[0_0_0_8px_rgba(37,99,235,0.08),0_20px_60px_-10px_rgba(37,99,235,0.5)]">
               <Image src="/app-icon.png" alt="" width={96} height={96} className="h-11 w-11" />
-              <span className="mt-1.5 text-[11px] font-semibold text-white">BridgeOne</span>
+              <span className="mt-1.5 text-[11px] font-medium text-white">BridgeOne</span>
             </div>
           </div>
         </div>
@@ -192,7 +192,7 @@ function SiloCard({ silo }: { silo: Silo }) {
       <div className="flex items-start gap-3">
         <Icon3D name={SILO_ICON[silo.title] ?? "erp/overview"} size={34} className="-my-0.5 opacity-90 grayscale-[35%]" />
         <div className="min-w-0">
-          <h3 className="text-[13.5px] font-semibold leading-snug text-white">{silo.title}</h3>
+          <h3 className="text-[13.5px] font-medium leading-snug text-white">{silo.title}</h3>
           <p className="mt-0.5 text-[12px] leading-snug text-slate-400">{silo.issue}</p>
           <span className="mt-2 inline-block max-w-full truncate rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
             {silo.tag}

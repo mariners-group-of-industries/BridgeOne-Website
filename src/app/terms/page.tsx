@@ -50,7 +50,7 @@ export default function TermsPage() {
               body: (
                 <p>
                   Formal notices regarding service contracts should be addressed to{" "}
-                  <a href="mailto:info@brg1.io" className="font-semibold text-blue-700 underline underline-offset-2">
+                  <a href="mailto:info@brg1.io" className="font-medium text-blue-700 underline underline-offset-2">
                     info@brg1.io
                   </a>
                   .

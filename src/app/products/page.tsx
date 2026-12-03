@@ -52,10 +52,10 @@ export default function ProductsPage() {
             <caption className="sr-only">Comparison of BridgeOne products</caption>
             <thead className="border-b border-slate-200 bg-slate-50 text-[12.5px] uppercase tracking-wider text-slate-500">
               <tr>
-                <th scope="col" className="px-5 py-3 font-semibold">Product</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Category</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Built for</th>
-                <th scope="col" className="px-5 py-3 font-semibold">Platform</th>
+                <th scope="col" className="px-5 py-3 font-medium">Product</th>
+                <th scope="col" className="px-5 py-3 font-medium">Category</th>
+                <th scope="col" className="px-5 py-3 font-medium">Built for</th>
+                <th scope="col" className="px-5 py-3 font-medium">Platform</th>
                 <th scope="col" className="px-5 py-3"><span className="sr-only">Details</span></th>
               </tr>
             </thead>
@@ -63,7 +63,7 @@ export default function ProductsPage() {
               {PRODUCTS.map((p) => (
                 <tr key={p.slug}>
                   <th scope="row" className="px-5 py-4">
-                    <span className="flex items-center gap-3 font-semibold text-slate-900">
+                    <span className="flex items-center gap-3 font-medium text-slate-900">
                       <ProductMark slug={p.slug} size={30} />
                       {p.name}
                     </span>
@@ -72,7 +72,7 @@ export default function ProductsPage() {
                   <td className="px-5 py-4 text-slate-600">{p.targetUsers[0]}</td>
                   <td className="px-5 py-4 font-mono text-[12.5px] text-slate-500">{p.domainLabel}</td>
                   <td className="px-5 py-4 text-right">
-                    <Link href={`/products/${p.slug}`} className="inline-flex min-h-6 items-center gap-1 font-semibold text-blue-700 hover:text-blue-800">
+                    <Link href={`/products/${p.slug}`} className="inline-flex min-h-6 items-center gap-1 font-medium text-blue-700 hover:text-blue-800">
                       Details
                       <span className="sr-only">about {p.name}</span>
                     </Link>

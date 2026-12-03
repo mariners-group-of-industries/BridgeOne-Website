@@ -71,7 +71,7 @@ function ServiceCard({ title, body, href, visual, className, horizontal = false 
           </Link>
         </h3>
         <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{body}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-blue-700">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue-700">
           Learn more
         </span>
       </div>
@@ -180,7 +180,7 @@ export function ArchitectureVisual() {
       {nodes.map(([l, x, y], i) => (
         <span
           key={l}
-          className="anim-scale absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 font-mono text-[10px] font-semibold text-slate-700 shadow-sm"
+          className="anim-scale absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-slate-700 shadow-sm"
           style={{ left: `${x}%`, top: `${y}%`, ...d(i * 100) }}
         >
           {l === "Database" ? <Database className="h-3 w-3 text-blue-600" /> : <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />}
@@ -236,13 +236,13 @@ export function CommerceVisual() {
       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
       <div className="anim-rise w-[26%] rounded-xl border border-slate-200 bg-white p-2 text-center shadow-sm" style={d(250)}>
         <ShoppingCart className="mx-auto h-4 w-4 text-blue-600" />
-        <p className="tabular mt-1 text-[10px] font-semibold">3 items</p>
+        <p className="tabular mt-1 text-[10px] font-medium">3 items</p>
         <p className="tabular text-[9px] text-slate-500">BDT 4,850</p>
       </div>
       <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300" />
       <div className="anim-scale w-[24%] rounded-xl border border-emerald-200 bg-emerald-50 p-2 text-center" style={d(500)}>
         <Check className="mx-auto h-4 w-4 text-emerald-600" />
-        <p className="mt-1 text-[10px] font-semibold text-emerald-800">Order paid</p>
+        <p className="mt-1 text-[10px] font-medium text-emerald-800">Order paid</p>
         <p className="text-[9px] text-emerald-700">Stock updated</p>
       </div>
     </div>
@@ -280,7 +280,7 @@ export function CloudVisual() {
 export function BrandVisual() {
   return (
     <div className="absolute inset-0 flex items-center justify-center gap-4 px-6">
-      <div className="anim-scale flex h-24 w-24 items-center justify-center rounded-2xl bg-slate-900 text-3xl font-bold text-white" style={d(0)}>
+      <div className="anim-scale flex h-24 w-24 items-center justify-center rounded-2xl bg-slate-900 text-3xl font-semibold text-white" style={d(0)}>
         Aa
       </div>
       <div className="space-y-2">

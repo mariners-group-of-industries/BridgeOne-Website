@@ -197,21 +197,21 @@
   .t-hero {
     font-family: var(--font-display);
     font-size: var(--text-hero);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.03em;
   }
   .t-section {
     font-family: var(--font-display);
     font-size: var(--text-section);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.025em;
   }
   .t-card {
     font-family: var(--font-display);
     font-size: var(--text-card);
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.015em;
   }
@@ -221,7 +221,7 @@
   }
   .t-eyebrow {
     font-size: 0.6875rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -271,7 +271,7 @@
     position: relative;
     isolation: isolate;
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1;
     white-space: nowrap;
     transition:

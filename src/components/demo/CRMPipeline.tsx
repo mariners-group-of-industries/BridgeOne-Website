@@ -97,7 +97,7 @@ export function CRMPipelineDemo({ step, className }: { step: number; className?:
               {COLUMNS.map((c, i) => (
                 <div key={c} className={cn("flex min-w-0 flex-col rounded-lg border bg-slate-50/80 p-1.5 transition-colors duration-500", col === i ? "border-teal-300 bg-teal-50/40" : "border-slate-200/80")}>
                   <div className="mb-1.5 flex items-center justify-between px-0.5">
-                    <span className="truncate text-[10px] font-semibold text-slate-600">{c}</span>
+                    <span className="truncate text-[10px] font-medium text-slate-600">{c}</span>
                     <span className="tabular rounded bg-white px-1 text-[9px] text-slate-500 ring-1 ring-slate-200">{(STATIC_CARDS[i]?.length ?? 0) + (col === i ? 1 : 0)}</span>
                   </div>
                   {/* reserved slot for featured deal */}
@@ -131,7 +131,7 @@ export function CRMPipelineDemo({ step, className }: { step: number; className?:
               {COLUMNS.map((c, i) => (
                 <div key={c} className="min-w-0">
                   <div className={cn("h-1.5 rounded-full transition-colors duration-500", i <= col ? "bg-teal-600" : "bg-slate-200")} />
-                  <p className={cn("mt-1 truncate text-[9px]", i === col ? "font-semibold text-teal-700" : "text-slate-400")}>{c}</p>
+                  <p className={cn("mt-1 truncate text-[9px]", i === col ? "font-medium text-teal-700" : "text-slate-400")}>{c}</p>
                 </div>
               ))}
             </div>
@@ -141,9 +141,9 @@ export function CRMPipelineDemo({ step, className }: { step: number; className?:
           {/* Customer timeline */}
           <div className="hidden min-w-0 flex-col rounded-xl border border-slate-200/90 bg-white p-2.5 @3xl:flex">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 font-bold text-teal-700 text-[10px]">CT</span>
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 font-semibold text-teal-700 text-[10px]">CT</span>
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-[11px] font-semibold">Crescent Textiles</p>
+                <p className="truncate text-[11px] font-medium">Crescent Textiles</p>
                 <p className="truncate text-[10px] text-slate-500">Corporate account</p>
               </div>
             </div>
@@ -155,7 +155,7 @@ export function CRMPipelineDemo({ step, className }: { step: number; className?:
                     <span className={cn("mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-sm", i === step ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-500")}>
                       <Icon className="h-2.5 w-2.5" aria-hidden="true" />
                     </span>
-                    <span className={cn("text-[10px] leading-snug", i === step ? "font-semibold text-slate-900" : "text-slate-500")}>{s.toast}</span>
+                    <span className={cn("text-[10px] leading-snug", i === step ? "font-medium text-slate-900" : "text-slate-500")}>{s.toast}</span>
                   </li>
                 );
               })}
@@ -171,7 +171,7 @@ function Metric({ label, children, highlight }: { label: string; children: React
   return (
     <div className={cn("rounded-xl border bg-white px-2.5 py-2 transition-colors duration-500", highlight ? "border-teal-300 ring-2 ring-teal-600/10" : "border-slate-200/90")}>
       <p className="truncate text-[10px] text-slate-500">{label}</p>
-      <p className="mt-0.5 truncate text-[13px] font-bold tracking-tight">{children}</p>
+      <p className="mt-0.5 truncate text-[13px] font-semibold tracking-tight">{children}</p>
     </div>
   );
 }
@@ -187,7 +187,7 @@ function DealCard({ step }: { step: number }) {
       )}
     >
       <div className="flex items-start justify-between gap-1">
-        <p className="truncate text-[10.5px] font-semibold">Crescent Textiles</p>
+        <p className="truncate text-[10.5px] font-medium">Crescent Textiles</p>
         {won ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" /> : null}
       </div>
       <p className="tabular text-[10px] text-slate-500">BDT 6.4 L · ERP rollout</p>

@@ -120,7 +120,7 @@ export function HeroStage() {
         <div className="anim-float" style={d(0)}>
           <div className="anim-toast rounded-2xl border border-white/10 bg-[#0c1629]/95 p-3 shadow-[var(--shadow-modal)] backdrop-blur" style={d(1000)}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-bold">
+              <span className="text-[11px] font-semibold">
                 BridgeOne <span className="text-teal-600">CRM</span>
               </span>
               <span className="text-[10px] text-slate-500">Pipeline</span>
@@ -132,7 +132,7 @@ export function HeroStage() {
                 ["Won", "Harbor Foods", "NR", "#2563EB", 1340],
               ].map(([col, name, ini, c, delay]) => (
                 <div key={col as string} className="rounded-lg bg-slate-50 p-1.5">
-                  <p className="mb-1 text-[9px] font-semibold text-slate-500">{col}</p>
+                  <p className="mb-1 text-[9px] font-medium text-slate-500">{col}</p>
                   <div className="anim-toast rounded-md border border-slate-200 bg-white p-1.5" style={d(delay as number)}>
                     <p className="truncate text-[9.5px] font-medium">{name}</p>
                     <div className="mt-1 flex justify-end">
@@ -158,7 +158,7 @@ export function HeroStage() {
             <div key={title as string} className="anim-toast flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0c1629]/95 p-2.5 shadow-[var(--shadow-window)] backdrop-blur" style={d(delay as number)}>
               <I className={`mt-0.5 h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />
               <div className="min-w-0 leading-tight">
-                <p className="truncate text-[11px] font-semibold">{title as string}</p>
+                <p className="truncate text-[11px] font-medium">{title as string}</p>
                 <p className="mt-0.5 font-mono text-[9.5px] text-slate-500">{meta as string}</p>
               </div>
             </div>
@@ -166,10 +166,10 @@ export function HeroStage() {
         })}
         <div className="anim-toast mt-16 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0c1629]/95 p-3 shadow-[var(--shadow-modal)] backdrop-blur" style={d(1950)}>
           <Ring value={94} size={48} stroke={6} color="#0284C7" delay={2000}>
-            <span className="tabular text-[10px] font-bold">94%</span>
+            <span className="tabular text-[10px] font-semibold">94%</span>
           </Ring>
           <div className="leading-tight">
-            <p className="text-[11px] font-semibold">Attendance today</p>
+            <p className="text-[11px] font-medium">Attendance today</p>
             <p className="tabular mt-0.5 flex items-center gap-1 text-[10px] text-slate-500">
               <Clock3 className="h-3 w-3" aria-hidden="true" />
               386 of 412 checked in
@@ -189,7 +189,7 @@ export function HeroStage() {
           <div key={c.label} data-chip className="absolute left-1/2 top-[52px] -ml-[96px] flex w-[192px] items-center gap-2.5 rounded-md border border-white/10 bg-[#0c1629]/95 p-2 pr-3 opacity-0 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9)]">
             <Icon3D name={c.icon} size={30} />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate text-[12px] font-semibold text-slate-900">{c.label}</span>
+              <span className="block truncate text-[12px] font-medium text-slate-900">{c.label}</span>
               <span className="block truncate font-mono text-[10px] text-slate-500">{c.meta}</span>
             </span>
           </div>

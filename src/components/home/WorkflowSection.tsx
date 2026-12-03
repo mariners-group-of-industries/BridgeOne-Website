@@ -62,7 +62,7 @@ const STAGES: Stage[] = [
             <span className="tabular text-slate-200">{b}</span>
           </div>
         ))}
-        <div className="flex justify-between border-t border-white/10 pt-1.5 font-semibold text-white">
+        <div className="flex justify-between border-t border-white/10 pt-1.5 font-medium text-white">
           <span>QT-0912 total</span>
           <span className="tabular">BDT 6,40,000</span>
         </div>
@@ -132,7 +132,7 @@ const STAGES: Stage[] = [
       <div>
         <div className="flex items-baseline justify-between">
           <span className="text-[12px] text-slate-400">Revenue · this month</span>
-          <span className="tabular text-[15px] font-bold text-white">BDT 4.82 Cr</span>
+          <span className="tabular text-[15px] font-semibold text-white">BDT 4.82 Cr</span>
         </div>
         <div className="mt-2 h-14">
           <AreaChart values={[30, 34, 33, 38, 41, 40, 46]} color="#38BDF8" dark gridLines={2} />
@@ -260,12 +260,12 @@ export function WorkflowSection() {
             <p className="font-mono text-[11px] uppercase tracking-wider text-sky-400">
               Step {active + 1} of {STAGES.length} · {stage.dept}
             </p>
-            <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">{stage.title}</h3>
+            <h3 className="mt-3 text-xl font-semibold text-white sm:text-2xl">{stage.title}</h3>
             <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{stage.body}</p>
           </div>
           <div key={`m-${stage.id}`} className="anim-scale rounded-2xl border border-white/10 bg-white/[0.03] p-4">
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-slate-300">
+              <span className="text-[11px] font-medium text-slate-300">
                 BridgeOne <span className={stage.owner === "CRM" ? "text-teal-400" : "text-sky-400"}>{stage.owner}</span>
               </span>
               <span className="font-mono text-[10px] text-slate-500">{stage.label}</span>

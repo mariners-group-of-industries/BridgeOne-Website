@@ -172,7 +172,7 @@ export default async function ProductPage({ params }: Props) {
                 <span className="font-mono text-[12px]" style={{ color: p.accentHex }}>
                   Benefit {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 text-[17px] font-semibold text-slate-900">{b.title}</h3>
+                <h3 className="mt-2 text-[17px] font-medium text-slate-900">{b.title}</h3>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{b.description}</p>
               </article>
             ))}
@@ -236,7 +236,7 @@ function RelatedCard({ product }: { product: ProductDefinition }) {
     <Link href={`/products/${product.slug}`} className="card card-interactive group flex items-start gap-4 rounded-2xl p-5">
       <ProductMark slug={product.slug} size={40} />
       <span className="min-w-0">
-        <span className="flex items-center gap-1.5 text-[15.5px] font-semibold text-slate-900">
+        <span className="flex items-center gap-1.5 text-[15.5px] font-medium text-slate-900">
           {product.name}
         </span>
         <span className="mt-1 block text-[13.5px] leading-snug text-slate-600">{product.tagline}</span>

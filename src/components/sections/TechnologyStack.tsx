@@ -15,7 +15,7 @@ export function TechnologyStack() {
       <div className="container-enterprise">
         {/* Clean 'Our Stack' pill header bar matching ref-09 */}
         <div className="mb-14 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[#F8F7FC] px-6 py-4">
-          <span className="text-sm font-semibold text-[#0A0A0F]">Our Stack</span>
+          <span className="text-sm font-medium text-[#0A0A0F]">Our Stack</span>
           <div className="flex flex-wrap items-center gap-2">
             {["Next.js", "React", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Redis", "Docker", "Three.js"].map(
               (tech) => (
@@ -59,7 +59,7 @@ export function TechnologyStack() {
                       <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <h3 className="text-lg font-semibold text-[#0A0A0F]">{layer.area}</h3>
+                      <h3 className="text-lg font-medium text-[#0A0A0F]">{layer.area}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">{layer.summary}</p>
                     </div>
                     <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200/70 pt-4">

@@ -100,7 +100,7 @@ export function ShowcaseFrame({ src, alt, url, status, footer, aspect = "aspect-
           <span className="truncate font-medium text-slate-500">{url}</span>
         </div>
         {status ? (
-          <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+          <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-medium text-blue-700">
             {status}
           </span>
         ) : null}
@@ -119,7 +119,7 @@ export function ShowcaseFrame({ src, alt, url, status, footer, aspect = "aspect-
       {footer ? (
         <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-600">
           <span className="font-medium text-slate-800">{footer.left}</span>
-          <span className="font-semibold text-blue-700">{footer.right}</span>
+          <span className="font-medium text-blue-700">{footer.right}</span>
         </div>
       ) : null}
     </div>

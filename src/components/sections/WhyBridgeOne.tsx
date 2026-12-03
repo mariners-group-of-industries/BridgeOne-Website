@@ -30,7 +30,7 @@ export function WhyBridgeOne() {
                   <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-violet-700 shadow-xs">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="text-lg font-semibold text-[#0A0A0F]">{item.title}</h3>
+                  <h3 className="text-lg font-medium text-[#0A0A0F]">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.description}</p>
                 </div>
               </Reveal>

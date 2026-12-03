@@ -232,7 +232,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
                 >
                   <span className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
                   <span className="leading-tight">
-                    <span className="block text-[11px] font-semibold text-slate-900">{NOTIFY[chapter.id][0]}</span>
+                    <span className="block text-[11px] font-medium text-slate-900">{NOTIFY[chapter.id][0]}</span>
                     <span className="mt-0.5 block font-mono text-[9.5px] text-slate-500">{NOTIFY[chapter.id][1]}</span>
                   </span>
                 </div>
@@ -270,7 +270,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
 function ChapterText({ chapter, active }: { chapter: (typeof CHAPTERS)[number]; active: boolean }) {
   return (
     <div className={cn("transition-opacity duration-500", active ? "opacity-100" : "opacity-35")}>
-      <h3 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-[28px]">{chapter.title}</h3>
+      <h3 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-[28px]">{chapter.title}</h3>
       <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">{chapter.body}</p>
       <ul className="mt-5 space-y-2">
         {chapter.points.map((p) => (

@@ -20,7 +20,7 @@ export function ServiceEstimator() {
       <div className="container-enterprise">
         <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-10">
           <div className="mb-6 space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
+            <h2 className="text-2xl font-medium tracking-tight text-slate-900">
               Preview Typical Implementation Scope
             </h2>
           </div>
@@ -34,7 +34,7 @@ export function ServiceEstimator() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedId(d.id)}
-                  className={`rounded-lg border px-4 py-3 text-left text-xs font-semibold transition-colors cursor-pointer ${active ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300"
+                  className={`rounded-lg border px-4 py-3 text-left text-xs font-medium transition-colors cursor-pointer ${active ? "border-blue-600 bg-blue-600 text-white" : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300"
                     }`}
                 >
                   {d.name}
@@ -45,10 +45,10 @@ export function ServiceEstimator() {
 
           <div className="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-blue-200 bg-blue-50/70 p-6 text-slate-900 sm:flex-row sm:items-center">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+              <div className="text-xs font-medium uppercase tracking-wider text-blue-700">
                 Typical Timeline: {current.duration}
               </div>
-              <div className="mt-1 text-lg font-semibold text-slate-900">{current.name}</div>
+              <div className="mt-1 text-lg font-medium text-slate-900">{current.name}</div>
               <p className="mt-1 text-sm text-slate-600">{current.focus}</p>
             </div>
             <Button asChild>

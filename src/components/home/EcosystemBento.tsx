@@ -81,7 +81,7 @@ function ProductCard({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h3 className="t-card text-slate-900">{p.name}</h3>
-              {flagship ? <span className="rounded-sm border border-blue-400/30 bg-blue-500/10 px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-blue-300">Flagship</span> : null}
+              {flagship ? <span className="rounded-sm border border-blue-400/30 bg-blue-500/10 px-1.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-wider text-blue-300">Flagship</span> : null}
             </div>
             <p className="text-[13px] text-slate-500">{p.category}</p>
           </div>
@@ -119,7 +119,7 @@ function ErpVisual() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[11px] text-slate-500">Consolidated revenue · FY26</p>
-            <p className="tabular text-xl font-bold tracking-tight">BDT 48.6 Cr</p>
+            <p className="tabular text-xl font-semibold tracking-tight">BDT 48.6 Cr</p>
           </div>
           <div className="flex gap-1.5">
             <Status tone="green">Ledger balanced</Status>
@@ -133,7 +133,7 @@ function ErpVisual() {
         </div>
       </div>
       <div className="absolute -bottom-10 right-4 hidden w-48 rounded-xl border border-slate-200 bg-white p-3 shadow-[var(--shadow-window)] transition-transform duration-500 group-hover:-translate-y-2 sm:block">
-        <p className="text-[10px] font-semibold text-slate-600">Payroll · March</p>
+        <p className="text-[10px] font-medium text-slate-600">Payroll · March</p>
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100">
           <div className="h-full w-[82%] rounded-full bg-blue-600" />
         </div>
@@ -153,7 +153,7 @@ function CrmVisual() {
     <div className="absolute inset-x-5 top-6 grid grid-cols-3 gap-2 sm:inset-x-8">
       {cols.map((c, i) => (
         <div key={c.name} className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2">
-          <p className="mb-2 text-[10px] font-semibold text-slate-500">{c.name}</p>
+          <p className="mb-2 text-[10px] font-medium text-slate-500">{c.name}</p>
           <div className="space-y-1.5">
             {c.cards.map(([n, ini, col], j) => (
               <div
@@ -175,7 +175,7 @@ function CrmVisual() {
       ))}
       <div className="col-span-3 mt-1 rounded-xl border border-slate-200 bg-white p-2.5">
         <div className="flex items-center justify-between text-[10px]">
-          <span className="font-semibold text-slate-600">Follow-ups this week</span>
+          <span className="font-medium text-slate-600">Follow-ups this week</span>
           <span className="tabular text-teal-700">18 completed</span>
         </div>
         <div className="mt-1.5 h-10">
@@ -194,11 +194,11 @@ function BiniyogVisual() {
           <Status tone="green">Listed</Status>
           <span className="font-mono text-[10px] text-slate-400">Demo project</span>
         </div>
-        <p className="mt-2 text-[13px] font-semibold">Packaging unit expansion</p>
+        <p className="mt-2 text-[13px] font-medium">Packaging unit expansion</p>
         <p className="text-[11px] text-slate-500">Printing &amp; Packaging · 24-month term</p>
         <div className="mt-3 flex items-end justify-between text-[10px]">
           <span className="text-slate-500">Funding progress</span>
-          <span className="tabular font-semibold text-emerald-700">68%</span>
+          <span className="tabular font-medium text-emerald-700">68%</span>
         </div>
         <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-emerald-100">
           <div className="h-full w-[68%] rounded-full bg-[#008652] transition-[width] duration-700 group-hover:w-[74%]" />
@@ -223,7 +223,7 @@ function ShadiVisual() {
       <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-500 shadow-sm">
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
         Biodata ID, age, district, education…
-        <span className="ml-auto rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-semibold text-rose-700">Marine filter</span>
+        <span className="ml-auto rounded-md bg-rose-50 px-1.5 py-0.5 text-[10px] font-medium text-rose-700">Marine filter</span>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
         {[
@@ -236,7 +236,7 @@ function ShadiVisual() {
                 <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
               <div className="min-w-0 leading-tight">
-                <p className="truncate font-mono text-[10.5px] font-semibold">{id}</p>
+                <p className="truncate font-mono text-[10.5px] font-medium">{id}</p>
                 <p className="flex items-center gap-1 text-[10px] text-emerald-700">
                   <BadgeCheck className="h-3 w-3" aria-hidden="true" />
                   Verified by team

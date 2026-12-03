@@ -58,26 +58,26 @@ export function Solutions() {
                         {tags.map((t) => (
                           <span
                             key={t}
-                            className="rounded-full border border-slate-200/80 bg-white px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-slate-700"
+                            className="rounded-full border border-slate-200/80 bg-white px-2.5 py-0.5 text-[10px] font-medium tracking-wider text-slate-700"
                           >
                             {t}
                           </span>
                         ))}
                       </div>
 
-                      <h3 className="text-xl font-semibold tracking-tight text-[#0A0A0F] group-hover:text-violet-700">
+                      <h3 className="text-xl font-medium tracking-tight text-[#0A0A0F] group-hover:text-violet-700">
                         {item.category}
                       </h3>
 
                       <div className="space-y-2.5 border-t border-slate-200/70 pt-4 text-xs">
                         <div className="grid grid-cols-12 gap-2">
-                          <span className="col-span-4 font-semibold uppercase tracking-wider text-slate-400">
+                          <span className="col-span-4 font-medium uppercase tracking-wider text-slate-400">
                             Challenge
                           </span>
                           <span className="col-span-8 leading-relaxed text-slate-600">{item.problem}</span>
                         </div>
                         <div className="grid grid-cols-12 gap-2">
-                          <span className="col-span-4 font-semibold uppercase tracking-wider text-slate-400">
+                          <span className="col-span-4 font-medium uppercase tracking-wider text-slate-400">
                             Outcome
                           </span>
                           <span className="col-span-8 flex items-start gap-1.5 font-medium leading-relaxed text-violet-700">

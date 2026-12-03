@@ -45,7 +45,7 @@ export function FAQList({ items, dark = false }: { items: FaqItem[]; dark?: bool
       {items.map((f, i) => (
         <details key={f.q} className="group" open={i === 0}>
           <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 [&::-webkit-details-marker]:hidden">
-            <span className="text-[15.5px] font-semibold text-slate-900">{f.q}</span>
+            <span className="text-[15.5px] font-medium text-slate-900">{f.q}</span>
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition-transform duration-300 group-open:rotate-45">
               <Plus className="h-4 w-4" aria-hidden="true" />
             </span>
@@ -72,7 +72,7 @@ export function FAQSection() {
       <div className="container-site grid grid-cols-1 gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <SectionHeader align="left" id="faq-heading" eyebrow="FAQ" title="Questions, answered." description="Can't find what you need? Our team replies during office hours." />
-          <a href={`mailto:${COMPANY_INFO.email}`} className="mt-6 inline-flex min-h-6 items-center text-[15px] font-semibold text-blue-700 hover:text-blue-800">
+          <a href={`mailto:${COMPANY_INFO.email}`} className="mt-6 inline-flex min-h-6 items-center text-[15px] font-medium text-blue-700 hover:text-blue-800">
             {COMPANY_INFO.email}
           </a>
         </div>

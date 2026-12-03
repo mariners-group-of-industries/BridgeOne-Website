@@ -72,7 +72,7 @@ export default async function IndustryPage({ params }: Props) {
             <Link key={m.name} href={PRODUCT_LINK[m.product]} data-reveal="" className="card card-interactive group flex flex-col rounded-2xl p-6">
               <span
                 className={cn(
-                  "w-fit rounded-md px-2 py-0.5 font-mono text-[11px] font-bold",
+                  "w-fit rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold",
                   m.product === "ERP" ? "bg-blue-50 text-blue-700" : m.product === "CRM" ? "bg-teal-50 text-teal-700" : "bg-slate-100 text-slate-700"
                 )}
               >
@@ -80,7 +80,7 @@ export default async function IndustryPage({ params }: Props) {
               </span>
               <h3 className="t-card mt-4 text-slate-900">{m.name}</h3>
               <p className="mt-2 text-[14.5px] leading-relaxed text-slate-600">{m.description}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-semibold text-blue-700">
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[14px] font-medium text-blue-700">
                 Learn more
               </span>
             </Link>
