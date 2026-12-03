@@ -88,3 +88,17 @@ export function loadGsap() {
 export function prefersReducedMotion() {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+
+declare global {
+  interface Window {
+    /** The page's Lenis instance, when smooth scrolling is active (see SmoothScroll). */
+    __lenis?: { scrollTo: (target: number, options?: { immediate?: boolean; duration?: number }) => void };
+  }
+}
+
+/** Scrolls the page to `y`, through Lenis when it is active so the two never fight. */
+export function smoothScrollTo(y: number) {
+  const reduce = prefersReducedMotion();
+  if (window.__lenis) window.__lenis.scrollTo(y, { immediate: reduce });
+  else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+}

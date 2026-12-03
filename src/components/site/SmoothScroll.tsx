@@ -8,9 +8,9 @@ const HEADER_OFFSET = -88;
 
 /**
  * Global scroll system.
- * - Lenis inertial scrolling on fine-pointer devices, synced to GSAP's ticker so
- *   every ScrollTrigger scene reads the same interpolated position.
- * - Touch devices and prefers-reduced-motion keep native scrolling.
+ * - Lenis inertial scrolling on every device (wheel and touch), synced to
+ *   GSAP's ticker so every ScrollTrigger scene reads the same interpolated position.
+ * - prefers-reduced-motion keeps native scrolling.
  * - Same-page anchors glide to their target (offset for the sticky header) and
  *   update history; keyboard scrolling, find-in-page and focus stay native.
  * - Publishes --scroll-progress (0–1) for the progress indicator.
@@ -31,14 +31,23 @@ export function SmoothScroll() {
     publish();
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
     let destroy: (() => void) | undefined;
     let cancelled = false;
 
-    if (!reduce && fine) {
+    if (!reduce) {
       Promise.all([import("lenis"), loadGsap()]).then(([{ default: Lenis }, { gsap, ScrollTrigger }]) => {
         if (cancelled) return;
-        const lenis = new Lenis({ lerp: MOTION.lenisLerp, smoothWheel: true, wheelMultiplier: 1, anchors: { offset: HEADER_OFFSET } });
+        const lenis = new Lenis({
+          lerp: MOTION.lenisLerp,
+          smoothWheel: true,
+          wheelMultiplier: 1,
+          // Touch: Lenis drives the momentum too, so phones get the same eased scroll
+          syncTouch: true,
+          syncTouchLerp: MOTION.lenisTouchLerp,
+          touchMultiplier: 1,
+          anchors: { offset: HEADER_OFFSET },
+        });
+        window.__lenis = lenis;
         lenis.on("scroll", ScrollTrigger.update);
         const tick = (time: number) => lenis.raf(time * 1000);
         gsap.ticker.add(tick);
@@ -55,6 +64,7 @@ export function SmoothScroll() {
           mo.disconnect();
           gsap.ticker.remove(tick);
           lenis.destroy();
+          if (window.__lenis === lenis) window.__lenis = undefined;
         };
       });
     }

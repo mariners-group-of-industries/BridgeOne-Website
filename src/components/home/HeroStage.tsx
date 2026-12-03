@@ -22,8 +22,9 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 /**
  * Hero product composition. Entrance is CSS-timed (grid → dashboard → KPIs →
  * charts → CRM cards → notifications → connectors). Scroll choreography
- * (perspective flattening + float parallax) is GSAP ScrollTrigger, desktop only,
- * on separate wrapper elements so the two engines never animate the same node.
+ * (perspective flattening + float parallax) is GSAP ScrollTrigger on separate
+ * wrapper elements so the two engines never animate the same node. Phones get a
+ * lighter version of the same scene (tilt flattens, dashboard grows, glow swells).
  */
 export function HeroStage() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -35,12 +36,21 @@ export function HeroStage() {
   const [viewRef, inView] = useInView<HTMLDivElement>({ threshold: 0 });
 
   useEffect(() => {
-    if (prefersReducedMotion() || !window.matchMedia("(min-width: 1024px)").matches) return;
+    if (prefersReducedMotion()) return;
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
     let revert: (() => void) | undefined;
     let cancelled = false;
     loadGsap().then(({ gsap }) => {
       if (cancelled || !stageRef.current) return;
       const ctx = gsap.context(() => {
+        if (!desktop) {
+          gsap
+            .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: stageRef.current, start: "top 92%", end: "bottom 20%", scrub: 0.6 } })
+            .fromTo(tiltRef.current, { rotateX: 12, scale: 0.92, y: 24 }, { rotateX: 0, scale: 1, y: 0, duration: 0.5 }, 0)
+            .fromTo(glowRef.current, { opacity: 0.45, scale: 0.85 }, { opacity: 1, scale: 1.1, duration: 0.6 }, 0)
+            .to(tiltRef.current, { scale: 0.97, y: -16, duration: 0.3 }, 0.7);
+          return;
+        }
         const chips = gsap.utils.toArray<HTMLElement>("[data-chip]", stageRef.current);
         const tl = gsap.timeline({
           defaults: { ease: "none" },

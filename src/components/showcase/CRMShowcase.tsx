@@ -12,9 +12,10 @@ import { cn } from "@/lib/utils";
 export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CRM" }: { headingId?: string; eyebrow?: string }) {
   const [ref, inView] = useInView<HTMLDivElement>({ threshold: 0.35 });
   const [paused, setPaused] = useState(false);
-  // Desktop with a fine pointer: the journey is scroll-driven (scrubs forward and backward).
-  // Touch / reduced motion: compact auto-playing showcase with manual controls.
-  const scrollMode = useMediaQuery("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  // The journey is scroll-driven on every screen size (scrubs forward and backward);
+  // phones pin a compact layout. Reduced motion: auto-playing showcase with manual controls.
+  const scrollMode = useMediaQuery("(prefers-reduced-motion: no-preference)");
+  const desktop = useMediaQuery("(min-width: 1024px)");
   const [step, setStep] = useAutoStep(CRM_STEPS.length, 2600, inView && !paused && !scrollMode);
   const trackRef = useRef<HTMLDivElement>(null);
   const manualRef = useRef(false);
@@ -28,8 +29,8 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
       if (cancelled || !trackRef.current) return;
       const st = ScrollTrigger.create({
         trigger: trackRef.current,
-        start: "top 12%",
-        end: "bottom 88%",
+        start: desktop ? "top 12%" : "top top+=76",
+        end: desktop ? "bottom 88%" : "bottom bottom",
         onUpdate: (self) => {
           if (manualRef.current) return;
           setStep(Math.min(CRM_STEPS.length - 1, Math.floor(self.progress * CRM_STEPS.length)));
@@ -43,7 +44,7 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
       cancelled = true;
       kill?.();
     };
-  }, [scrollMode, setStep]);
+  }, [scrollMode, desktop, setStep]);
 
   return (
     <section aria-labelledby={headingId} className="env env-crm section-y relative overflow-x-clip">
@@ -62,10 +63,36 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
           description="Follow one enquiry from first contact to closed deal — and see how ownership, follow-ups and reporting stay visible at every stage."
         />
 
-        <div ref={trackRef} className={cn("mt-14", scrollMode && "h-[230vh]")}>
-        <div ref={ref} className={cn("grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10", scrollMode && "sticky top-[12vh]")}>
+        <div ref={trackRef} className={cn("mt-14", scrollMode && "h-[340vh] lg:h-[230vh]")}>
+        <div ref={ref} className={cn("grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10", scrollMode && "sticky top-[76px] gap-5 lg:top-[12vh]")}>
+          {/* Phones (scroll mode): the current step only, with a progress strip */}
+          {scrollMode ? (
+            <div className="lg:hidden">
+              <div className="flex items-center justify-between">
+                <p className="t-eyebrow text-slate-500">Customer journey</p>
+                <span className="font-mono text-[11px] text-slate-500">
+                  {step + 1} / {CRM_STEPS.length}
+                </span>
+              </div>
+              <div key={step} className="anim-rise mt-3 flex items-start gap-3" style={{ animationDuration: "420ms" }}>
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-600 text-white">
+                  <current.icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-medium text-slate-900">{current.title}</span>
+                  <span className="mt-0.5 block text-[13.5px] leading-relaxed text-slate-600">{current.body}</span>
+                </span>
+              </div>
+              <div className="mt-3 flex gap-1" aria-hidden="true">
+                {CRM_STEPS.map((s, i) => (
+                  <span key={s.id} className={cn("h-1 flex-1 rounded-full transition-colors duration-300", i <= step ? "bg-teal-600" : "bg-slate-200")} />
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           {/* Journey steps */}
-          <div className="lg:col-span-4">
+          <div className={cn("lg:col-span-4", scrollMode && "max-lg:hidden")}>
             <div className="flex items-center justify-between">
               <p className="t-eyebrow text-slate-500">Customer journey</p>
               <div className="flex gap-1.5">
@@ -142,7 +169,7 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
           <div className="lg:col-span-8">
             <div className="relative">
               <AppWindow url="crm.brg1.io / pipeline" label={`Illustrative BridgeOne CRM pipeline. Current step: ${current.title}.`}>
-                <div className="h-[380px] sm:h-[440px]">
+                <div className={cn("h-[380px] sm:h-[440px]", scrollMode && "max-lg:h-[min(380px,48svh)]")}>
                   <CRMPipelineDemo step={step} />
                 </div>
               </AppWindow>
@@ -154,7 +181,7 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
                 <span className="text-[13px] font-medium text-slate-800">{current.toast}</span>
               </div>
             </div>
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+            <div className={cn("mt-10 flex flex-wrap items-center justify-between gap-3", scrollMode && "max-lg:hidden")}>
               <DemoDataTag />
               <p className="sr-only" aria-live="polite">
                 Step {step + 1} of {CRM_STEPS.length}: {current.title}
@@ -171,6 +198,20 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
           </div>
         </div>
         </div>
+        {/* Phones (scroll mode): actions after the pinned journey */}
+        {scrollMode ? (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 lg:hidden">
+            <DemoDataTag />
+            <div className="flex gap-2">
+              <DemoButton interest="BridgeOne CRM" source="CRM showcase" size="sm">
+                Book a CRM demo
+              </DemoButton>
+              <Link href="/products/crm" className="btn btn-secondary btn-sm">
+                Explore BridgeOne CRM
+              </Link>
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

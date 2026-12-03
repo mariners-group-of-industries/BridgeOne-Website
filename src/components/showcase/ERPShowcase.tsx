@@ -8,6 +8,7 @@ import { ERP_ACCENT, ERP_MODULES, ErpModuleView } from "@/components/demo/ERPMod
 import Link from "next/link";
 import { DemoButton } from "@/components/site/DemoModal";
 import { track } from "@/lib/analytics";
+import { loadGsap, smoothScrollTo, useMediaQuery } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const NOTIFY: Record<string, [string, string]> = {
@@ -100,6 +101,42 @@ const CHAPTERS = [
 export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ERP" }: { headingId?: string; eyebrow?: string }) {
   const [active, setActive] = useState(0);
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  // Phones: tabs + demo pin while scrolling and step through the modules (scrubs both ways)
+  const mobileScroll = useMediaQuery("(max-width: 1023px) and (prefers-reduced-motion: no-preference)");
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const tablistRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<{ start: number; end: number } | null>(null);
+
+  useEffect(() => {
+    if (!mobileScroll || !mobileTrackRef.current) return;
+    let kill: (() => void) | undefined;
+    let cancelled = false;
+    loadGsap().then(({ ScrollTrigger }) => {
+      if (cancelled || !mobileTrackRef.current) return;
+      const st = ScrollTrigger.create({
+        trigger: mobileTrackRef.current,
+        start: "top top+=76",
+        end: "bottom bottom",
+        onUpdate: (self) => setActive(Math.min(CHAPTERS.length - 1, Math.floor(self.progress * CHAPTERS.length))),
+        onRefresh: (self) => (triggerRef.current = { start: self.start, end: self.end }),
+      });
+      triggerRef.current = { start: st.start, end: st.end };
+      kill = () => st.kill();
+    });
+    return () => {
+      cancelled = true;
+      triggerRef.current = null;
+      kill?.();
+    };
+  }, [mobileScroll]);
+
+  // Keep the active tab visible in the horizontally scrolling tab strip
+  useEffect(() => {
+    const list = tablistRef.current;
+    const tab = list?.children[active] as HTMLElement | undefined;
+    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+    list.scrollTo({ left: tab.offsetLeft - list.clientWidth / 2 + tab.clientWidth / 2, behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     const els = chapterRefs.current.filter(Boolean) as HTMLElement[];
@@ -125,11 +162,15 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
 
   const goTo = (i: number) => {
     setActive(i);
+    const range = triggerRef.current;
+    if (mobileScroll && range) {
+      // Glide to the middle of that module's slice of the pinned scroll
+      smoothScrollTo(range.start + ((i + 0.5) / CHAPTERS.length) * (range.end - range.start));
+      return;
+    }
     const el = chapterRefs.current[i];
     if (el && window.matchMedia("(min-width: 1024px)").matches) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const y = el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.38;
-      window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+      smoothScrollTo(el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.38);
     }
   };
 
@@ -152,9 +193,11 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
           description="Finance, inventory, procurement, people and governance in a single role-controlled platform built for multi-branch organisations."
         />
 
+        <div ref={mobileTrackRef} className={cn(mobileScroll && "h-[420vh]")}>
+        <div className={cn(mobileScroll && "sticky top-[76px]")}>
         {/* Module tabs */}
-        <div className="mt-12 flex justify-center">
-          <div role="tablist" aria-label="ERP modules" className="scrollbar-none flex max-w-full gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
+        <div className={cn("mt-12 flex justify-center", mobileScroll && "mt-0")}>
+          <div ref={tablistRef} role="tablist" aria-label="ERP modules" className="scrollbar-none flex max-w-full gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
             {CHAPTERS.map((c, i) => {
               const M = ERP_MODULES[i].icon;
               return (
@@ -178,7 +221,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+        <div className={cn("mt-10 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12", mobileScroll && "mt-4")}>
           {/* Left: storytelling chapters (desktop) */}
           <div className="relative hidden lg:col-span-5 lg:block">
             {/* progress rail */}
@@ -208,7 +251,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
             <div className="lg:sticky lg:top-[calc(50vh-260px)]">
               <div id="erp-demo-panel" role="tabpanel" aria-label={`${mod.label} demo`} className="relative">
                 <AppWindow url={`erp.brg1.io / ${chapter.id}`} label={`Illustrative BridgeOne ERP ${mod.label} screen`}>
-                  <div className="h-[420px] sm:h-[480px]">
+                  <div className={cn("h-[420px] sm:h-[480px]", mobileScroll && "h-[min(360px,42svh)] sm:h-[min(420px,46svh)]")}>
                     <DashboardShell
                       product="ERP"
                       accent={ERP_ACCENT}
@@ -237,7 +280,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
                   </span>
                 </div>
               </div>
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <div className={cn("mt-4 flex flex-wrap items-center justify-between gap-3", mobileScroll && "hidden")}>
                 <DemoDataTag />
                 <div className="hidden items-center gap-1.5 lg:flex" aria-hidden="true">
                   {CHAPTERS.map((c, i) => (
@@ -247,12 +290,19 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
               </div>
 
               {/* Mobile / tablet: active chapter text below the demo */}
-              <div className="mt-8 lg:hidden" aria-live="polite">
-                <ChapterText chapter={chapter} active />
+              <div className={cn("mt-8 lg:hidden", mobileScroll && "mt-4")} aria-live="polite">
+                <ChapterText key={mobileScroll ? chapter.id : undefined} chapter={chapter} active compact={mobileScroll} />
               </div>
             </div>
           </div>
         </div>
+        </div>
+        </div>
+        {mobileScroll ? (
+          <div className="mt-6 flex justify-center">
+            <DemoDataTag />
+          </div>
+        ) : null}
 
         <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-4">
           <DemoButton interest="BridgeOne ERP" source="ERP showcase">
@@ -267,12 +317,12 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
   );
 }
 
-function ChapterText({ chapter, active }: { chapter: (typeof CHAPTERS)[number]; active: boolean }) {
+function ChapterText({ chapter, active, compact = false }: { chapter: (typeof CHAPTERS)[number]; active: boolean; compact?: boolean }) {
   return (
-    <div className={cn("transition-opacity duration-500", active ? "opacity-100" : "opacity-35")}>
-      <h3 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-[28px]">{chapter.title}</h3>
-      <p className="mt-3 text-[15.5px] leading-relaxed text-slate-600">{chapter.body}</p>
-      <ul className="mt-5 space-y-2">
+    <div className={cn("transition-opacity duration-500", active ? "opacity-100" : "opacity-35", compact && "anim-rise")} style={compact ? { animationDuration: "420ms" } : undefined}>
+      <h3 className={cn("text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-[28px]", compact && "text-xl sm:text-2xl")}>{chapter.title}</h3>
+      <p className={cn("mt-3 text-[15.5px] leading-relaxed text-slate-600", compact && "mt-1.5 line-clamp-3 text-[14px]")}>{chapter.body}</p>
+      <ul className={cn("mt-5 space-y-2", compact && "hidden")}>
         {chapter.points.map((p) => (
           <li key={p} className="flex items-start gap-2.5 text-[14.5px] text-slate-700">
             <span className="mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-sm bg-blue-50 text-blue-600">

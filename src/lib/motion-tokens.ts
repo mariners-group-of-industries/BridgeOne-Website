@@ -14,4 +14,6 @@ export const MOTION = {
   stagger: 0.08, // 60–100ms
   /** Lenis interpolation: smooth but immediately responsive to input. */
   lenisLerp: 0.13,
+  /** Touch momentum easing (Lenis syncTouch): lower = longer, softer glide */
+  lenisTouchLerp: 0.085,
 } as const;
