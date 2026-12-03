@@ -1,0 +1,114 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { DemoModalProvider } from "@/components/site/DemoModal";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { MobileBottomBar } from "@/components/MobileBottomBar";
+import { COMPANY_INFO } from "@/data/companyData";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#FFFFFF",
+};
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const TITLE = "BridgeOne — Connected ERP, CRM & Enterprise Software";
+const DESCRIPTION =
+  "BridgeOne builds connected business software — BridgeOne ERP, BridgeOne CRM, Biniyog Club and Marine Shadi — plus custom software, web and mobile engineering for growing organizations.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(COMPANY_INFO.siteUrl),
+  title: { default: TITLE, template: "%s | BridgeOne" },
+  description: DESCRIPTION,
+  applicationName: "BridgeOne",
+  keywords: [
+    "BridgeOne",
+    "BridgeOne ERP",
+    "BridgeOne CRM",
+    "ERP software Bangladesh",
+    "CRM software Bangladesh",
+    "Biniyog Club",
+    "Marine Shadi",
+    "custom software development Dhaka",
+  ],
+  authors: [{ name: "BridgeOne" }],
+  formatDetection: { telephone: false },
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "BridgeOne",
+    type: "website",
+    locale: "en_US",
+    url: COMPANY_INFO.siteUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+};
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: COMPANY_INFO.brand,
+  url: COMPANY_INFO.siteUrl,
+  logo: `${COMPANY_INFO.siteUrl}/brand/logo-color.png`,
+  email: COMPANY_INFO.email,
+  telephone: "+8801335149008",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "MG SAM Center, 12 Mohakhali C/A",
+    addressLocality: "Dhaka",
+    postalCode: "1212",
+    addressCountry: "BD",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+8801335149008",
+    contactType: "sales",
+    areaServed: "BD",
+    availableLanguage: ["English", "Bengali"],
+  },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${geistMono.variable} antialiased`}>
+      <body className="theme-dark flex min-h-screen flex-col pb-[68px] lg:pb-0">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to main content
+        </a>
+        <SmoothScroll />
+        <DemoModalProvider>
+          <SiteHeader />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <MobileBottomBar />
+        </DemoModalProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }} />
+      </body>
+    </html>
+  );
+}

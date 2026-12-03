@@ -1,0 +1,1085 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BridgeOne Design System — tokens mirror ./DESIGN.md exactly.
+   Light editorial canvas + deep obsidian bands, fine technical grid,
+   Inter (sans-serif) display & body / Geist Mono telemetry.
+   ========================================================================== */
+:root {
+  /* Surfaces */
+  --surface-primary: #ffffff;
+  --surface-subtle: #f8fafc;
+  --surface-muted: #f1f5f9;
+  --surface-obsidian: #050b1b;
+  --surface-obsidian-elevated: #0f172a;
+
+  /* Ink */
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --ink-subtle: #64748b;
+
+  /* Brand & semantic */
+  --brand-primary: #2563eb;
+  --brand-primary-hover: #1d4ed8;
+  --brand-secondary: #0284c7;
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+
+  /* Product accents (from productsData) */
+  --product-erp: #2563eb;
+  --product-crm: #0d9488;
+  --product-biniyog: #008652;
+  --product-shadi: #e11d48;
+
+  /* Borders */
+  --border-hairline: #e2e8f0;
+  --border-interactive: #cbd5e1;
+  --border-dark-glass: rgba(255, 255, 255, 0.1);
+
+  /* Shadows */
+  --shadow-card-rest: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 20px 40px -15px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(37, 99, 235, 0.12);
+  --shadow-window: 0 24px 60px -15px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 25px 70px -15px rgba(15, 23, 42, 0.25);
+
+  /* Motion tokens (mirrored in src/lib/motion-tokens.ts) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 180ms; /* button interaction 150–200 */
+  --dur-hover: 260ms; /* hover 200–300 */
+  --dur-reveal: 560ms; /* card reveal 400–600 */
+  --dur-text: 700ms; /* text reveal 500–800 */
+  --dur-dashboard: 720ms; /* dashboard transition 500–900 */
+  --dur-hero: 1000ms; /* hero 800–1200 */
+  --stagger: 80ms; /* 60–100 */
+
+  /* Atmosphere palette */
+  --env-midnight: #05070d;
+  --env-navy: #080f1f;
+  --env-dark-blue: #0b1730;
+  --env-royal: #2563eb;
+  --env-electric: #3b82f6;
+  --env-indigo: #4f46e5;
+  --env-violet: #7c3aed;
+  --env-cyan: #06b6d4;
+
+  /* Radius tokens */
+  --r-badge: 3px;
+  --r-control: 6px;
+  --r-card: 6px;
+  --r-container: 8px;
+
+  /* Type scale (DESIGN.md §3, fluid between mobile & desktop values) */
+  --text-hero: clamp(2.25rem, 1.55rem + 2.9vw, 3.75rem);
+  --text-section: clamp(1.875rem, 1.6rem + 1.1vw, 2.5rem);
+  --text-card: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);
+  --text-lead: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-body: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+}
+
+/* Sharp enterprise radius scale (DESIGN.md §4). Tailwind's rounded-* utilities
+   resolve to these, so the whole codebase follows one token set. */
+@theme {
+  --radius-xs: 2px;
+  --radius-sm: 3px; /* status badges */
+  --radius-md: 4px; /* tooltips, tables, inputs, chips */
+  --radius-lg: 6px; /* buttons, dropdowns, icon tiles, dashboard inner cards */
+  --radius-xl: 6px; /* feature cards, images */
+  --radius-2xl: 6px; /* product / feature cards */
+  --radius-3xl: 8px; /* section containers, dashboard frames, modals */
+  --radius-4xl: 8px;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-obsidian: #050b1b;
+  --color-obsidian-2: #0f172a;
+  --color-erp: #2563eb;
+  --color-crm: #0d9488;
+  --color-biniyog: #008652;
+  --color-shadi: #e11d48;
+
+  --shadow-card-rest: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 20px 40px -15px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(37, 99, 235, 0.12);
+  --shadow-window: 0 24px 60px -15px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 25px 70px -15px rgba(15, 23, 42, 0.25);
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--surface-primary);
+    color: var(--ink-primary);
+  }
+
+  body {
+    background-color: var(--surface-primary);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background-color: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #60a5fa;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section-y {
+    padding-block: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .section-y {
+      padding-block: 6rem;
+    }
+  }
+
+  /* Typography roles (DESIGN.md §3) */
+  .t-hero {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .t-section {
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .t-card {
+    font-family: var(--font-display);
+    font-size: var(--text-card);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .t-lead {
+    font-size: var(--text-lead);
+    line-height: 1.65;
+  }
+  .t-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Technical grid canvas (light) */
+  .bg-tech-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 52px 52px;
+    background-position: center top;
+  }
+  .bg-tech-grid-subtle {
+    background-color: var(--surface-subtle);
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Technical grid on obsidian */
+  .bg-obsidian-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+  .grid-fade-mask {
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 40%, transparent 100%);
+  }
+
+  /* Halftone dot band (brand blue) */
+  .halftone {
+    background-image: radial-gradient(rgba(37, 99, 235, 0.35) 1.1px, transparent 1.2px);
+    background-size: 9px 9px;
+  }
+
+  /* Buttons (6px radius, min 44px touch) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--r-control);
+    position: relative;
+    isolation: isolate;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform var(--dur-micro) var(--ease-out-expo),
+      background-color var(--dur-micro) ease,
+      border-color var(--dur-micro) ease,
+      color var(--dur-micro) ease,
+      box-shadow var(--dur-hover) ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn svg:last-child:not(:first-child),
+  .btn img:last-child:not(:first-child) {
+    transition: transform var(--dur-hover) var(--ease-out-expo);
+  }
+  .btn:hover svg:last-child:not(:first-child),
+  .btn:hover img:last-child:not(:first-child) {
+    transform: translateX(2px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  .btn-primary {
+    background-color: var(--brand-primary);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 55%);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(5, 7, 13, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(59, 130, 246, 0.6);
+  }
+  .btn-primary:hover {
+    background-color: var(--brand-primary-hover);
+    box-shadow: 0 10px 28px -10px rgba(59, 130, 246, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1px rgba(96, 165, 250, 0.8);
+  }
+  .btn-dark {
+    background-color: var(--surface-obsidian-elevated);
+    color: #fff;
+  }
+  .btn-dark:hover {
+    background-color: #1e293b;
+  }
+  .btn-secondary {
+    border: 1px solid var(--border-interactive);
+    background-color: #fff;
+    color: var(--ink-primary);
+  }
+  .btn-secondary:hover {
+    border-color: #94a3b8;
+    background-color: var(--surface-subtle);
+  }
+  .btn-ghost-dark {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #fff;
+  }
+  .btn-ghost-dark:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.09);
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 0.875rem;
+    font-size: 0.8125rem;
+    border-radius: var(--r-control);
+  }
+  @media (pointer: coarse) {
+    .btn-sm {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* Cards */
+  .card {
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--r-card);
+    background-color: #fff;
+    box-shadow: var(--shadow-card-rest);
+  }
+  .card-interactive {
+    transition:
+      transform var(--dur-hover) var(--ease-out-expo),
+      box-shadow var(--dur-hover) ease,
+      border-color var(--dur-hover) ease;
+  }
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .card-dark {
+    border: 1px solid var(--border-dark-glass);
+    border-radius: var(--r-card);
+    background-color: rgba(15, 23, 42, 0.6);
+  }
+
+  /* Pill eyebrow (reference-style section label) */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--r-badge);
+    border: 1px solid var(--border-hairline);
+    background: #fff;
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+    box-shadow: var(--shadow-card-rest);
+  }
+  .pill-dark {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e8f0;
+    box-shadow: none;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Raster glyph (CSS-mask sprite, inherits currentColor) */
+  .glyph {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: currentColor;
+    vertical-align: middle;
+  }
+
+  /* Text link with animated underline */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-hover) var(--ease-out-expo);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* ==========================================================================
+   Motion primitives (CSS layer). GSAP owns scroll-scrubbed transforms;
+   CSS owns entrance keyframes, chart drawing and ambient pulses.
+   ========================================================================== */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: var(--len, 1000);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+}
+
+.anim-rise {
+  animation: rise-in var(--dur-reveal) var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-fade {
+  animation: fade-in var(--dur-hero) var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-scale {
+  animation: scale-in var(--dur-dashboard) var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-draw {
+  stroke-dasharray: var(--len, 1000);
+  animation: draw-line 1.4s var(--ease-in-out) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-grow-y {
+  transform-origin: bottom;
+  animation: grow-y 0.8s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-grow-x {
+  transform-origin: left;
+  animation: grow-x 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-float {
+  animation: float-y 6s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+.anim-toast {
+  animation: toast-in 0.5s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+.flow-dash {
+  stroke-dasharray: 4 6;
+  animation: dash-flow 1.6s linear infinite;
+}
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse-ring 2s var(--ease-out-expo) infinite;
+}
+
+/* Animations only run when their container is in view (set by useInView) */
+[data-inview="false"] .anim-rise,
+[data-inview="false"] .anim-scale,
+[data-inview="false"] .anim-draw,
+[data-inview="false"] .anim-grow-y,
+[data-inview="false"] .anim-grow-x,
+[data-inview="false"] .anim-toast {
+  animation-play-state: paused;
+}
+[data-paused="true"] .anim-float,
+[data-paused="true"] .flow-dash,
+[data-paused="true"] .pulse-dot::after {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal: CSS scroll-driven animation (no JS, no hydration coupling).
+   Browsers without animation-timeline support simply show content. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@utility scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   ATMOSPHERE — dark immersive environment
+   `.theme-dark` (on <body>) remaps Tailwind's neutral & status scales so every
+   existing utility reads correctly on midnight navy. Product UI frames
+   (`.theme-light`) and the original obsidian bands (`.on-dark`) restore the
+   default palette, so dashboards render as real light applications floating
+   in the environment.
+   ========================================================================== */
+.theme-dark {
+  color-scheme: dark;
+  --color-slate-50: #0b1426;
+  --color-slate-100: #101b31;
+  --color-slate-200: #1a2741;
+  --color-slate-300: #283857;
+  --color-slate-400: #6b7a93;
+  --color-slate-500: #8794ab;
+  --color-slate-600: #a2afc4;
+  --color-slate-700: #c1cbda;
+  --color-slate-800: #dce3ee;
+  --color-slate-900: #f8fafc;
+  --color-slate-950: #ffffff;
+  --color-blue-50: #0d1d40;
+  --color-blue-100: #12275a;
+  --color-blue-200: #1b3a80;
+  --color-blue-700: #8fb3ff;
+  --color-blue-800: #b3cbff;
+  --color-emerald-50: #072a22;
+  --color-emerald-100: #0a3a2e;
+  --color-emerald-200: #0f5040;
+  --color-emerald-700: #5ee0b0;
+  --color-emerald-800: #8eeccb;
+  --color-amber-50: #2b1e06;
+  --color-amber-100: #3a290a;
+  --color-amber-200: #5a3f10;
+  --color-amber-700: #fbbf5c;
+  --color-amber-800: #fcd38d;
+  --color-rose-50: #2d0d17;
+  --color-rose-100: #3d1220;
+  --color-rose-200: #5c1a30;
+  --color-rose-700: #fb7f9b;
+  --color-red-50: #2d0f0f;
+  --color-red-100: #3d1414;
+  --color-red-700: #f98b8b;
+  --color-teal-50: #062723;
+  --color-teal-100: #093631;
+  --color-teal-200: #0e4d46;
+  --color-teal-700: #5fe0cf;
+  --color-teal-800: #95ebdf;
+  --color-sky-50: #071f30;
+  --color-sky-100: #0a2a40;
+  --color-sky-700: #7cd0f7;
+  --color-indigo-50: #12123a;
+  --color-indigo-700: #a5a8ff;
+  --surface-primary: #070d1a;
+  --surface-subtle: #0a1222;
+  --surface-muted: #101b31;
+  --border-hairline: rgba(148, 163, 184, 0.14);
+  --border-interactive: rgba(148, 163, 184, 0.26);
+  --ink-primary: #f8fafc;
+  --ink-secondary: #c1cbda;
+  --shadow-card-rest: 0 1px 0 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-card-hover: 0 24px 48px -20px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(96, 165, 250, 0.28);
+  --shadow-window: 0 40px 100px -30px rgba(2, 6, 23, 0.95), 0 0 0 1px rgba(148, 163, 184, 0.1);
+  background-color: var(--env-midnight);
+  color: var(--ink-primary);
+}
+.theme-dark .bg-white {
+  background-color: rgba(11, 20, 38, 0.72);
+}
+.theme-dark .bg-slate-900,
+.theme-dark .bg-slate-950 {
+  background-color: #1b2a4a;
+}
+.theme-dark .bg-slate-800 {
+  background-color: #22335a;
+}
+.theme-dark .card {
+  background: linear-gradient(180deg, rgba(20, 32, 58, 0.62), rgba(10, 18, 36, 0.62));
+  border-color: var(--border-hairline);
+}
+.theme-dark .card-interactive:hover {
+  border-color: rgba(96, 165, 250, 0.35);
+}
+.theme-dark .pill {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(96, 165, 250, 0.22);
+  color: #a9c4ff;
+  box-shadow: none;
+}
+.theme-dark .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+}
+.theme-dark .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-color: rgba(147, 180, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.15), 0 8px 24px -12px rgba(59, 130, 246, 0.5);
+}
+.theme-dark .btn-dark {
+  background-color: #f8fafc;
+  color: #0b1730;
+}
+.theme-dark .btn-dark:hover {
+  background-color: #ffffff;
+  box-shadow: 0 8px 24px -12px rgba(147, 180, 255, 0.6);
+}
+.theme-dark ::selection {
+  background-color: #3b82f6;
+}
+.theme-dark :focus-visible {
+  outline-color: #60a5fa;
+}
+
+/* Restore the default (light) palette inside product UI and legacy dark bands */
+.theme-light,
+.on-dark {
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-700: #be123c;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-700: #b91c1c;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-700: #0369a1;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-700: #4338ca;
+  --border-hairline: #e2e8f0;
+  --border-interactive: #cbd5e1;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --shadow-card-rest: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 20px 40px -15px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(37, 99, 235, 0.12);
+}
+.theme-light {
+  color-scheme: light;
+  color: var(--ink-primary);
+}
+.theme-light .bg-white {
+  background-color: #ffffff;
+}
+.theme-light .bg-slate-900 {
+  background-color: #0f172a;
+}
+.theme-light .bg-slate-950 {
+  background-color: #020617;
+}
+.theme-light .bg-slate-800 {
+  background-color: #1e293b;
+}
+.theme-light .card {
+  background: #fff;
+}
+.on-dark .bg-white {
+  background-color: #ffffff;
+}
+.on-dark .bg-slate-900 {
+  background-color: #0f172a;
+}
+.on-dark .bg-slate-800 {
+  background-color: #1e293b;
+}
+
+/* --------------------------------------------------------------------------
+   Environmental lighting. Every environment fades to transparent at its top
+   and bottom edges so neighbouring sections blend with no hard seams.
+   -------------------------------------------------------------------------- */
+.env {
+  position: relative;
+  isolation: isolate;
+}
+.env::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--env-light, none);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+.env-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
+}
+.env-hero {
+  --env-light:
+    radial-gradient(60% 50% at 50% 78%, rgba(37, 99, 235, 0.42), transparent 70%),
+    radial-gradient(40% 40% at 88% 4%, rgba(79, 70, 229, 0.32), transparent 70%),
+    radial-gradient(30% 30% at 10% 30%, rgba(6, 182, 212, 0.08), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #080f1f 55%, #05070d 100%);
+}
+.env-hero::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+.env-hero-vignette {
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(2, 4, 10, 0.75) 100%);
+}
+.env-erp {
+  --env-light:
+    radial-gradient(45% 55% at 72% 50%, rgba(37, 99, 235, 0.22), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #0b1730 50%, #05070d 100%);
+}
+.env-crm {
+  --env-light:
+    radial-gradient(40% 50% at 70% 55%, rgba(124, 58, 237, 0.16), transparent 70%),
+    radial-gradient(35% 40% at 20% 30%, rgba(79, 70, 229, 0.18), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #0d1033 50%, #05070d 100%);
+}
+.env-services {
+  --env-light:
+    radial-gradient(40% 40% at 15% 30%, rgba(6, 182, 212, 0.1), transparent 70%),
+    radial-gradient(40% 45% at 85% 70%, rgba(37, 99, 235, 0.14), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #08142a 50%, #05070d 100%);
+}
+.env-eco {
+  --env-light:
+    radial-gradient(35% 40% at 25% 35%, rgba(37, 99, 235, 0.2), transparent 70%),
+    radial-gradient(35% 40% at 75% 65%, rgba(79, 70, 229, 0.2), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #0a1229 50%, #05070d 100%);
+}
+.env-cta {
+  --env-light:
+    radial-gradient(55% 70% at 50% 100%, rgba(37, 99, 235, 0.55), transparent 70%),
+    radial-gradient(40% 50% at 85% 10%, rgba(79, 70, 229, 0.45), transparent 70%),
+    radial-gradient(30% 40% at 10% 20%, rgba(124, 58, 237, 0.22), transparent 70%),
+    linear-gradient(180deg, #080f1f, #0b1730);
+}
+.env-cta::before {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.env-subtle {
+  --env-light:
+    radial-gradient(40% 50% at 80% 40%, rgba(37, 99, 235, 0.1), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #08101f 50%, #05070d 100%);
+}
+.env-base {
+  --env-light: radial-gradient(35% 45% at 15% 50%, rgba(79, 70, 229, 0.07), transparent 70%);
+}
+/* Slow ambient drift of a light source (transform only, no blur filters). */
+@keyframes env-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+.env-orb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  animation: env-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Reveal choreography (CSS scroll-driven; GSAP handles pinned/scrubbed scenes)
+   -------------------------------------------------------------------------- */
+@keyframes reveal-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.45em;
+    opacity: 0.2;
+  }
+  to {
+    clip-path: inset(0 0 -0.2em 0);
+    translate: none;
+    opacity: 1;
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    translate: -48px 24px;
+    rotate: y 6deg;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    translate: 48px 24px;
+    rotate: y -6deg;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+/* Hero headline: line-by-line mask entrance (on load) */
+@keyframes hero-line {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.35em;
+  }
+  to {
+    clip-path: inset(0 0 -0.25em 0);
+    translate: none;
+  }
+}
+.hero-line {
+  display: block;
+  animation: hero-line var(--dur-text) var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+@keyframes reveal-clip {
+  from {
+    clip-path: inset(12% 6% 12% 6% round 8px);
+    scale: 1.06;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+    scale: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal-mask] {
+      animation: reveal-mask linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 60%;
+    }
+    [data-reveal="left"] {
+      animation-name: reveal-left;
+    }
+    [data-reveal="right"] {
+      animation-name: reveal-right;
+    }
+    [data-reveal="up"] {
+      animation-name: reveal-up;
+      animation-range: entry 5% entry 60%;
+    }
+    [data-reveal="card"] {
+      animation-name: reveal-card;
+    }
+    [data-reveal="clip"] {
+      animation-name: reveal-clip;
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+/* Scroll progress indicator (driven by --scroll-progress from SmoothScroll) */
+.scroll-progress {
+  transform-origin: left;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Raster icon tiles */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-control);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.14), rgba(37, 99, 235, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.theme-light .icon-tile {
+  border-color: #e2e8f0;
+  background: linear-gradient(180deg, #f8fbff, #eef4ff);
+}
+
+/* ── Orbiting border light (hero "Book a demo") ───────────────── */
+@property --orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.btn-orbit {
+  position: relative;
+  isolation: isolate;
+}
+.btn-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--orbit-angle), transparent 0deg 200deg, rgba(59, 130, 246, 0.7) 280deg, #93c5fd 330deg, #ffffff 350deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  animation: orbit-spin 3s linear infinite;
+}
+@keyframes orbit-spin {
+  to { --orbit-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-orbit::before { animation: none; background: rgba(96, 165, 250, 0.45); }
+}
