@@ -15,7 +15,7 @@ export function Hero() {
 
       <div className="container-site relative pt-12 sm:pt-16 lg:pt-20">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 id="hero-heading" className="t-hero text-slate-900">
+          <h1 id="hero-heading" className="t-hero !font-light text-slate-900">
             <span className="hero-line" style={{ "--d": "60ms" } as React.CSSProperties}>One platform.</span>
             <span className="hero-line text-blue-600" style={{ "--d": "160ms" } as React.CSSProperties}>Limitless business possibilities.</span>
           </h1>
