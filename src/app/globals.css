@@ -211,14 +211,14 @@
   .t-hero {
     font-family: var(--font-display);
     font-size: var(--text-hero);
-    font-weight: 600;
+    font-weight: 300;
     line-height: 1.08;
     letter-spacing: -0.03em;
   }
   .t-section {
     font-family: var(--font-display);
     font-size: var(--text-section);
-    font-weight: 600;
+    font-weight: 300;
     line-height: 1.12;
     letter-spacing: -0.025em;
   }

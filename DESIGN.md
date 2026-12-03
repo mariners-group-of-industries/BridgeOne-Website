@@ -87,8 +87,8 @@ radial + linear gradients that fade at the top/bottom edges so neighbouring sect
 
 | Role | Size (Desktop) | Size (Mobile) | Line Height | Letter Spacing | Weight |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Display Hero (`h1`)** | `3.75rem` (`60px`) | `2.25rem` (`36px`) | `1.08` | `-0.03em` | `600` (Semibold) |
-| **Section Title (`h2`)** | `2.5rem` (`40px`) | `1.875rem` (`30px`) | `1.12` | `-0.025em` | `600` (Semibold) |
+| **Display Hero (`h1`)** | `3.75rem` (`60px`) | `2.25rem` (`36px`) | `1.08` | `-0.03em` | `300` (Light) |
+| **Section Title (`h2`)** | `2.5rem` (`40px`) | `1.875rem` (`30px`) | `1.12` | `-0.025em` | `300` (Light) |
 | **Card / Subsystem (`h3`)** | `1.25rem` (`20px`) | `1.125rem` (`18px`) | `1.3` | `-0.015em` | `600` (Semibold) |
 | **Body Lead** | `1.125rem` (`18px`) | `1rem` (`16px`) | `1.65` | `0em` | `400` / `500` |
 | **Body Standard** | `0.9375rem` (`15px`) | `0.875rem` (`14px`) | `1.6` | `0em` | `400` / `500` |
