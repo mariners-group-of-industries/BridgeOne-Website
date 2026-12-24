@@ -196,7 +196,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
         <div ref={mobileTrackRef} className={cn(mobileScroll && "h-[420vh]")}>
         <div className={cn(mobileScroll && "sticky top-[76px]")}>
         {/* Module tabs */}
-        <div className={cn("mt-12 flex justify-center", mobileScroll && "mt-0")}>
+        <div className={cn("mt-8 flex justify-center", mobileScroll && "mt-0")}>
           <div ref={tablistRef} role="tablist" aria-label="ERP modules" className="scrollbar-none flex max-w-full gap-1 overflow-x-auto rounded-lg border border-slate-200 bg-white p-1">
             {CHAPTERS.map((c, i) => {
               const M = ERP_MODULES[i].icon;
@@ -221,11 +221,11 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
           </div>
         </div>
 
-        <div className={cn("mt-10 grid grid-cols-1 gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12", mobileScroll && "mt-4")}>
+        <div className={cn("mt-10 grid grid-cols-1 gap-10 lg:mt-10 lg:grid-cols-12 lg:gap-12", mobileScroll && "mt-4")}>
           {/* Left: storytelling chapters (desktop) */}
           <div className="relative hidden lg:col-span-5 lg:block">
             {/* progress rail */}
-            <div className="absolute bottom-[20vh] left-0 top-[20vh] w-px bg-slate-200" aria-hidden="true">
+            <div className="absolute bottom-[12vh] left-0 top-[12vh] w-px bg-slate-200" aria-hidden="true">
               <div
                 className="w-px origin-top bg-blue-600 transition-transform duration-500 ease-out"
                 style={{ height: "100%", transform: `scaleY(${(active + 1) / CHAPTERS.length})` }}
@@ -239,7 +239,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
                 ref={(el) => {
                   chapterRefs.current[i] = el;
                 }}
-                className="flex min-h-[62vh] flex-col justify-center pl-10"
+                className="flex min-h-[46vh] flex-col justify-center pl-10"
               >
                 <ChapterText chapter={c} active={active === i} />
               </article>
@@ -304,7 +304,7 @@ export function ERPShowcase({ headingId = "erp-heading", eyebrow = "BridgeOne ER
           </div>
         ) : null}
 
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-4">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:mt-4">
           <DemoButton interest="BridgeOne ERP" source="ERP showcase">
             Book an ERP demo
           </DemoButton>

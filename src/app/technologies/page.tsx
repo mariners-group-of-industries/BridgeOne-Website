@@ -39,7 +39,7 @@ export default function TechnologiesPage() {
 
       <Section tone="white" labelledBy="stack-heading">
         <TwoColHeader id="stack-heading" eyebrow="Architecture" title="Layers of the stack" />
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {TECH_ARCHITECTURE.map((t, i) => {
             const icon = ICONS[i % ICONS.length];
             return (
@@ -66,7 +66,7 @@ export default function TechnologiesPage() {
 
       <Section tone="subtle" labelledBy="tm-heading">
         <TwoColHeader id="tm-heading" eyebrow="Methodology" title="How we deliver" />
-        <div className="mt-12">
+        <div className="mt-8">
           <ProcessTimeline steps={METHODOLOGY_STEPS} />
         </div>
       </Section>

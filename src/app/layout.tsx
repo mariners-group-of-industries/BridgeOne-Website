@@ -34,7 +34,7 @@ const THEME_SCRIPT = `try{if(localStorage.getItem("bridgeone-theme")==="dark")do
 
 const TITLE = "BridgeOne — Connected ERP, CRM & Enterprise Software";
 const DESCRIPTION =
-  "BridgeOne builds connected business software — BridgeOne ERP, BridgeOne CRM, Biniyog Club and Marine Shadi — plus custom software, web and mobile engineering for growing organizations.";
+  "BridgeOne builds connected business software — BridgeOne ERP, BridgeOne CRM, BridgeOne HRM, Biniyog Club and Marine Shadi — plus custom software, web and mobile engineering for growing organizations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY_INFO.siteUrl),
@@ -45,6 +45,8 @@ export const metadata: Metadata = {
     "BridgeOne",
     "BridgeOne ERP",
     "BridgeOne CRM",
+    "BridgeOne HRM",
+    "HRM and payroll software Bangladesh",
     "ERP software Bangladesh",
     "CRM software Bangladesh",
     "Biniyog Club",
@@ -76,7 +78,7 @@ const ORGANIZATION_JSON_LD = {
   url: COMPANY_INFO.siteUrl,
   logo: `${COMPANY_INFO.siteUrl}/brand/logo-color.png`,
   email: COMPANY_INFO.email,
-  telephone: "+8801335149008",
+  telephone: COMPANY_INFO.phones.map((p) => p.href.replace("tel:", "")),
   address: {
     "@type": "PostalAddress",
     streetAddress: "MG SAM Center, 12 Mohakhali C/A",
@@ -86,7 +88,7 @@ const ORGANIZATION_JSON_LD = {
   },
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+8801335149008",
+    telephone: COMPANY_INFO.phones.map((p) => p.href.replace("tel:", "")),
     contactType: "sales",
     areaServed: "BD",
     availableLanguage: ["English", "Bengali"],

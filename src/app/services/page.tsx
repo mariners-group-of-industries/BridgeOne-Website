@@ -74,7 +74,7 @@ export default function ServicesPage() {
 
       <Section tone="subtle" labelledBy="process-heading">
         <TwoColHeader id="process-heading" eyebrow="How we work" title="A delivery process built on product discipline" description="Every engagement follows the same five-stage method we use on our own platforms." />
-        <div className="mt-12">
+        <div className="mt-8">
           <ProcessTimeline steps={METHODOLOGY_STEPS} />
         </div>
       </Section>

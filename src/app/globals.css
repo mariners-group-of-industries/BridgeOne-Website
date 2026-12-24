@@ -199,11 +199,11 @@
   }
 
   .section-y {
-    padding-block: 4rem;
+    padding-block: 2.5rem;
   }
   @media (min-width: 1024px) {
     .section-y {
-      padding-block: 6rem;
+      padding-block: 3.5rem;
     }
   }
 

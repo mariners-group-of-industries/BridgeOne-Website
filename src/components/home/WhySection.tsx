@@ -21,7 +21,7 @@ export function WhySection() {
           }
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           {/* Product-focused engineering */}
           <Tile className="lg:col-span-7" icon={Boxes} title="Product-focused engineering" body="We build and operate our own platforms, so client work gets the rigour of a product owner — not a one-off project handover.">
             <ul className="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-slate-50/60">

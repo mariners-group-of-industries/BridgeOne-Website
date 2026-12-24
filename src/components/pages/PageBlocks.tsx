@@ -29,7 +29,7 @@ export function PageHero({
         <div className="env-orb right-[-12rem] top-[-10rem] h-[28rem] w-[28rem] bg-[radial-gradient(closest-side,rgba(79,70,229,0.28),transparent)] [animation-delay:-7s]" />
         <div className="env-hero-vignette absolute inset-0" />
       </div>
-      <div className="container-site relative pb-14 pt-8 sm:pb-20 lg:pt-12">
+      <div className="container-site relative pb-10 pt-8 sm:pb-14 lg:pt-10">
         <Breadcrumbs items={crumbs} siteUrl={COMPANY_INFO.siteUrl} />
         <div className={cn("mt-10 grid grid-cols-1 items-center gap-12", visual ? "lg:grid-cols-12" : "", align === "center" && !visual && "text-center")}>
           <div className={cn(visual ? "lg:col-span-6" : "mx-auto max-w-3xl", align === "center" && !visual && "flex flex-col items-center")}>

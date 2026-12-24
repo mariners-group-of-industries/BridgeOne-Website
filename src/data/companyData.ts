@@ -7,6 +7,12 @@ export const COMPANY_INFO = {
   email: "info@brg1.io",
   phone: "+880 1335 149008",
   phoneHref: "tel:+8801335149008",
+  /** Every public phone line; the first is the primary number (also WhatsApp). */
+  phones: [
+    { label: "+880 1335 149008", href: "tel:+8801335149008" },
+    { label: "+880 1335 149009", href: "tel:+8801335149009" },
+    { label: "+880 1335 149024", href: "tel:+8801335149024" },
+  ],
   whatsappHref:
     "https://wa.me/8801335149008?text=Hello%20BridgeOne%2C%20I%20would%20like%20to%20request%20a%20platform%20demonstration.",
   address: "MG SAM Center, 12 Mohakhali C/A (Bir Uttam AK Khandakar Road), Dhaka 1212, Bangladesh",

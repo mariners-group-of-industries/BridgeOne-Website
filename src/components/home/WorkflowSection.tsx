@@ -175,7 +175,7 @@ export function WorkflowSection() {
   const stage = STAGES[active];
 
   return (
-    <section aria-labelledby="flow-heading" className="on-dark env env-erp relative overflow-hidden py-20 lg:py-28">
+    <section aria-labelledby="flow-heading" className="on-dark env env-erp relative overflow-hidden section-y">
       <div className="bg-obsidian-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_40%,black,transparent)]" aria-hidden="true" />
       <div ref={sectionRef} className="container-site relative">
         <SectionHeader
@@ -193,7 +193,7 @@ export function WorkflowSection() {
         />
 
         {/* Department lanes */}
-        <div className="mt-12 flex justify-center gap-2" aria-hidden="true">
+        <div className="mt-8 flex justify-center gap-2" aria-hidden="true">
           {DEPTS.map((dpt) => (
             <span
               key={dpt}

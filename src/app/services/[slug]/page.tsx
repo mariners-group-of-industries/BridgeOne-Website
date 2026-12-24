@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** Verified portfolio: BridgeOne's own platforms relevant to each service. */
 const PORTFOLIO: Record<string, string[]> = {
-  "erp-crm-software": ["erp", "crm"],
+  "erp-crm-software": ["erp", "crm", "hrm"],
   "custom-software-development": ["biniyog-club", "marine-shadi"],
   "website-development": ["biniyog-club", "marine-shadi"],
   "mobile-app-development": ["marine-shadi", "biniyog-club"],
-  "cloud-hosting-deployment": ["erp", "crm", "biniyog-club", "marine-shadi"],
+  "cloud-hosting-deployment": ["erp", "crm", "hrm", "biniyog-club", "marine-shadi"],
   "pos-inventory-solutions": ["erp"],
 };
 
@@ -80,7 +80,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <Section tone="white" labelledBy="feat-heading">
         <TwoColHeader id="feat-heading" eyebrow="What we deliver" title="Capabilities" description={s.shortDesc} />
-        <div className="mt-12">
+        <div className="mt-8">
           <CapabilityGrid items={s.features} />
         </div>
       </Section>
@@ -125,7 +125,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <Section tone="white" labelledBy="proc-heading">
         <TwoColHeader id="proc-heading" eyebrow="Development process" title="From discovery to continuous improvement" />
-        <div className="mt-12">
+        <div className="mt-8">
           <ProcessTimeline steps={METHODOLOGY_STEPS} />
         </div>
       </Section>

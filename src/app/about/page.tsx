@@ -10,7 +10,7 @@ import { DemoButton } from "@/components/site/DemoModal";
 export const metadata: Metadata = {
   title: "About BridgeOne",
   description:
-    "BridgeOne is a Dhaka-based technology company that builds and operates BridgeOne ERP, BridgeOne CRM, Biniyog Club and Marine Shadi, and engineers custom software for organisations.",
+    "BridgeOne is a Dhaka-based technology company that builds and operates BridgeOne ERP, BridgeOne CRM, BridgeOne HRM, Biniyog Club and Marine Shadi, and engineers custom software for organisations.",
   alternates: { canonical: "/about" },
 };
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <article data-reveal="" className="card rounded-3xl p-8 sm:p-10">
             <p className="t-card !text-[clamp(1.25rem,1.1rem+0.6vw,1.625rem)] !font-medium !leading-snug text-slate-900">{COMPANY_INFO.supportingDescription}</p>
             <p className="mt-5 text-[15.5px] leading-relaxed text-slate-600">
-              Operating four active platforms across distinct industries gives our engineers continuous feedback from real operators — and that
+              Operating five active platforms across distinct industries gives our engineers continuous feedback from real operators — and that
               experience informs every custom and enterprise system we deliver.
             </p>
           </article>
@@ -64,7 +64,7 @@ export default function AboutPage() {
 
       <Section tone="subtle" labelledBy="phil-heading">
         <TwoColHeader id="phil-heading" eyebrow="Technology philosophy" title="How we think about building software" />
-        <ol className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-slate-200 bg-slate-200 md:grid-cols-2 lg:grid-cols-3">
           {DIFFERENTIATORS.map((d, i) => (
             <li key={d.title} data-reveal="" className="bg-white p-7">
               <span className="font-mono text-[12px] text-blue-700">{String(i + 1).padStart(2, "0")}</span>
@@ -77,7 +77,7 @@ export default function AboutPage() {
 
       <Section tone="white" labelledBy="method-heading">
         <TwoColHeader id="method-heading" eyebrow="Methodology" title="Discover, design, engineer, validate, evolve" />
-        <div className="mt-12">
+        <div className="mt-8">
           <ProcessTimeline steps={METHODOLOGY_STEPS} />
         </div>
       </Section>
@@ -93,7 +93,7 @@ export default function AboutPage() {
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
             {[
               [MapPin, "Address", COMPANY_INFO.address, COMPANY_INFO.mapUrl],
-              [Phone, "Phone / WhatsApp", COMPANY_INFO.phone, COMPANY_INFO.phoneHref],
+              [Phone, "Phone", null, null],
               [Mail, "Email", COMPANY_INFO.email, `mailto:${COMPANY_INFO.email}`],
               [Clock, "Office hours", COMPANY_INFO.hours, null],
             ].map(([Icon, label, value, href]) => {
@@ -105,7 +105,13 @@ export default function AboutPage() {
                     {label as string}
                   </dt>
                   <dd className="mt-2 text-[15px] text-slate-800">
-                    {href ? (
+                    {label === "Phone" ? (
+                      COMPANY_INFO.phones.map((phone) => (
+                        <a key={phone.href} href={phone.href} className="tabular block min-h-6 w-fit hover:text-blue-700">
+                          {phone.label}
+                        </a>
+                      ))
+                    ) : href ? (
                       <a href={href as string} className="hover:text-blue-700" {...((href as string).startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                         {value as string}
                       </a>

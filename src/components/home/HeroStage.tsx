@@ -90,7 +90,7 @@ export function HeroStage() {
         viewRef.current = el;
       }}
       data-paused={!inView}
-      className="relative mx-auto mt-14 max-w-6xl pb-16 sm:mt-16 lg:mt-20 lg:pb-24 [perspective:1800px]"
+      className="relative mx-auto mt-10 max-w-6xl pb-10 lg:mt-14 lg:pb-14 [perspective:1800px]"
     >
       {/* Localized blue glow behind the dashboard */}
       <div ref={glowRef} className="pointer-events-none absolute inset-x-[-10%] top-[8%] h-[80%] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(37,99,235,0.35),transparent_70%)]" aria-hidden="true" />

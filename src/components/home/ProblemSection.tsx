@@ -91,7 +91,7 @@ export function ProblemSection() {
   }, []);
 
   return (
-    <section aria-labelledby="problem-heading" className="on-dark env env-subtle relative overflow-hidden py-20 lg:py-28">
+    <section aria-labelledby="problem-heading" className="on-dark env env-subtle relative overflow-hidden section-y">
       <div className="bg-obsidian-grid grid-fade-mask pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="container-site relative">
         <SectionHeader
@@ -109,7 +109,7 @@ export function ProblemSection() {
         />
 
         {/* Desktop convergence stage */}
-        <div ref={stageRef} className="relative mx-auto mt-16 hidden aspect-[1000/600] max-w-5xl lg:block">
+        <div ref={stageRef} className="relative mx-auto mt-20 hidden aspect-[1000/600] max-w-5xl lg:block">
           <svg viewBox="0 0 1000 600" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
               <linearGradient id="link-grad" x1="0" x2="1">
@@ -147,7 +147,7 @@ export function ProblemSection() {
         </div>
 
         {/* Mobile / tablet: static list converging into the platform */}
-        <div className="mx-auto mt-12 max-w-xl lg:hidden">
+        <div className="mx-auto mt-8 max-w-xl lg:hidden">
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {SILOS.map((s) => (
               <li key={s.title} data-reveal="">
@@ -163,7 +163,7 @@ export function ProblemSection() {
           </div>
         </div>
 
-        <div data-resolve className="mt-12 text-center lg:mt-6">
+        <div data-resolve className="mt-8 text-center lg:mt-6">
           <p className="t-card text-white sm:text-2xl">
             Everything connected. <span className="text-blue-400">Everything under control.</span>
           </p>

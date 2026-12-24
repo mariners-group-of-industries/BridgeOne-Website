@@ -8,9 +8,9 @@ import { DemoButton } from "@/components/site/DemoModal";
 import { ProductMark } from "@/components/site/ProductMark";
 
 export const metadata: Metadata = {
-  title: "Products — BridgeOne ERP, CRM, Biniyog Club & Marine Shadi",
+  title: "Products — BridgeOne ERP, CRM, HRM, Biniyog Club & Marine Shadi",
   description:
-    "Explore the BridgeOne product ecosystem: BridgeOne ERP for enterprise operations, BridgeOne CRM for sales pipelines, Biniyog Club for structured co-investment, and Marine Shadi for privacy-first matrimony.",
+    "Explore the BridgeOne product ecosystem: BridgeOne ERP for enterprise operations, BridgeOne CRM for sales pipelines, BridgeOne HRM for attendance and payroll, Biniyog Club for structured co-investment, and Marine Shadi for privacy-first matrimony.",
   alternates: { canonical: "/products" },
 };
 
@@ -28,7 +28,7 @@ export default function ProductsPage() {
             <span className="text-blue-600">real organisations.</span>
           </>
         }
-        description="Four live platforms engineered and operated by BridgeOne — two flagship enterprise products and two specialised platforms."
+        description="Five live platforms engineered and operated by BridgeOne — three flagship enterprise products and two specialised platforms."
         actions={
           <>
             <DemoButton source="Products hero" className="h-12 px-6">

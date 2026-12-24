@@ -25,7 +25,7 @@ export function PortfolioSection() {
           description="BridgeOne also builds and operates consumer-facing platforms where trust, documentation and privacy matter most."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Biniyog Club */}
           <article data-reveal="" className="card flex flex-col overflow-hidden rounded-3xl">
             <div className="relative bg-gradient-to-b from-emerald-50 to-transparent p-5 sm:p-8">
@@ -137,7 +137,7 @@ export function PortfolioSection() {
         <div className="mt-6 flex justify-center">
           <DemoDataTag />
         </div>
-        <div className="mt-20 border-t border-slate-200 pt-14">
+        <div className="mt-12 border-t border-slate-200 pt-10">
           <h3 data-reveal-mask="" className="t-section text-slate-900">Delivered for clients</h3>
           <p data-reveal="" className="mt-3 max-w-2xl text-[15.5px] leading-relaxed text-slate-600">Websites and mobile apps engineered by BridgeOne.</p>
           <div className="mt-10">

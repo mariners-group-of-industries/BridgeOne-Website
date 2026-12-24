@@ -8,13 +8,13 @@ import { ProductMark } from "@/components/site/ProductMark";
  */
 export function PlatformProof() {
   return (
-    <section aria-labelledby="proof-heading" className="border-y border-[var(--line-soft)] py-10 lg:py-12">
-      <div className="container-site flex flex-col items-center gap-8 lg:flex-row lg:justify-between">
-        <h2 id="proof-heading" className="max-w-xs text-center text-[15px] font-medium leading-snug text-slate-900 lg:text-left">
+    <section aria-labelledby="proof-heading" className="border-y border-[var(--line-soft)] py-8">
+      <div className="container-site flex flex-col items-center gap-5">
+        <h2 id="proof-heading" className="text-center text-[15px] font-medium leading-snug text-slate-900">
           Built for businesses that think beyond today.
-          <span className="mt-1 block text-[13px] font-normal text-slate-500">Four BridgeOne platforms, live in production.</span>
+          <span className="mt-1 block text-[13px] font-normal text-slate-500">Five BridgeOne platforms, live in production.</span>
         </h2>
-        <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4 lg:w-auto lg:gap-8">
+        <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
           {PRODUCT_NAV.map((p) => (
             <li key={p.slug}>
               <Link href={p.href} className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-slate-50">

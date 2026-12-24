@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Platform Portfolio",
-  description: "BridgeOne's four platforms in production — BridgeOne ERP, BridgeOne CRM, Biniyog Club and Marine Shadi — plus the client websites and mobile apps BridgeOne has delivered.",
+  description: "BridgeOne's five platforms in production — BridgeOne ERP, BridgeOne CRM, BridgeOne HRM, Biniyog Club and Marine Shadi — plus the client websites and mobile apps BridgeOne has delivered.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -26,18 +26,18 @@ export default function PortfolioPage() {
         eyebrow="Platform portfolio"
         title={
           <>
-            Four platforms,
+            Five platforms,
             <br />
             <span className="text-blue-600">live in production.</span>
           </>
         }
-        description="Four platforms we build and run ourselves, plus the websites and mobile apps we have delivered for clients."
+        description="Five platforms we build and run ourselves, plus the websites and mobile apps we have delivered for clients."
       />
 
       <Section tone="white">
-        <div className="space-y-16 lg:space-y-24">
+        <div className="space-y-12 lg:space-y-16">
           {PRODUCTS.map((p, i) => {
-            const flagship = p.slug === "erp" || p.slug === "crm";
+            const flagship = p.slug === "erp" || p.slug === "crm" || p.slug === "hrm";
             return (
               <article key={p.slug} data-reveal="" className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div className={cn("lg:col-span-5", i % 2 === 1 && "lg:order-2 lg:col-start-8")}>
@@ -46,7 +46,7 @@ export default function PortfolioPage() {
                     <span className="font-mono text-[12px] text-slate-500">{p.index} · {p.category}</span>
                   </div>
                   <h2 className="t-section mt-5 text-slate-900">{p.name}</h2>
-                  <p className="mt-2 text-[17px] font-medium" style={{ color: p.accentHex }}>
+                  <p className="mt-2 text-[17px] font-medium" style={{ color: p.slug === "hrm" ? "var(--color-indigo-700)" : p.accentHex }}>
                     {p.tagline}
                   </p>
                   <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">{p.overview}</p>
@@ -86,7 +86,7 @@ export default function PortfolioPage() {
 
       <Section tone="subtle" labelledBy="delivered-heading">
         <TwoColHeader id="delivered-heading" title="Delivered projects" description="Websites and mobile apps engineered by BridgeOne. Each website link opens the live site." />
-        <div className="mt-12">
+        <div className="mt-8">
           <ClientProjects />
         </div>
       </Section>

@@ -35,7 +35,7 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     q: "How can I contact BridgeOne?",
-    a: `Call or WhatsApp ${COMPANY_INFO.phone}, email ${COMPANY_INFO.email}, or visit us at ${COMPANY_INFO.address}. Office hours: ${COMPANY_INFO.hours}.`,
+    a: `Call or WhatsApp ${COMPANY_INFO.phone}, call ${COMPANY_INFO.phones[1].label} or ${COMPANY_INFO.phones[2].label}, email ${COMPANY_INFO.email}, or visit us at ${COMPANY_INFO.address}. Office hours: ${COMPANY_INFO.hours}.`,
   },
 ];
 
