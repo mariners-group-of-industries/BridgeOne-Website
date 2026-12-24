@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { MOTION } from "@/lib/motion-tokens";
 import { loadGsap } from "@/lib/motion";
 
@@ -13,16 +13,20 @@ const HEADER_OFFSET = -88;
  * - prefers-reduced-motion keeps native scrolling.
  * - Same-page anchors glide to their target (offset for the sticky header) and
  *   update history; keyboard scrolling, find-in-page and focus stay native.
- * - Publishes --scroll-progress (0–1) for the progress indicator.
+ * - Scales the progress indicator directly. Never publish per-frame values as custom
+ *   properties on <html>: they inherit, so every write restyles the whole document.
  */
 export function SmoothScroll() {
+  const barRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const root = document.documentElement;
     let frame = 0;
     const publish = () => {
       frame = 0;
       const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty("--scroll-progress", max > 0 ? String(Math.min(1, window.scrollY / max)) : "0");
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${progress})`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(publish);
@@ -79,7 +83,7 @@ export function SmoothScroll() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]" aria-hidden="true">
-      <div className="scroll-progress h-full bg-[linear-gradient(90deg,#2563eb,#3b82f6_45%,#06b6d4)] shadow-[0_0_12px_rgba(59,130,246,0.7)]" />
+      <div ref={barRef} className="scroll-progress h-full bg-[linear-gradient(90deg,#2563eb,#3b82f6_45%,#06b6d4)] shadow-[0_0_12px_rgba(59,130,246,0.7)]" />
     </div>
   );
 }

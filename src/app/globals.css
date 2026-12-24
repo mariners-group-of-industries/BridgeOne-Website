@@ -1070,10 +1070,10 @@
   }
 }
 
-/* Scroll progress indicator (driven by --scroll-progress from SmoothScroll) */
+/* Scroll progress indicator (transform set by SmoothScroll) */
 .scroll-progress {
   transform-origin: left;
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(0);
 }
 
 /* Lenis */
