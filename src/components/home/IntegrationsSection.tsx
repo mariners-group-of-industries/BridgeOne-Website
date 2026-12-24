@@ -24,7 +24,7 @@ const NODES: Node[] = [
 
 export function IntegrationsSection() {
   return (
-    <section aria-labelledby="int-heading" className="on-dark env env-services relative overflow-hidden py-20 lg:py-28">
+    <section aria-labelledby="int-heading" className="on-dark env env-services relative overflow-hidden section-y">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {[22, 34, 46, 58].map((r) => (
           <div key={r} className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/[0.06]" style={{ width: `${r * 2}rem`, height: `${r * 2}rem` }} />
@@ -46,7 +46,7 @@ export function IntegrationsSection() {
         />
 
         {/* Desktop network */}
-        <div className="relative mx-auto mt-16 hidden aspect-[1000/520] max-w-5xl md:block">
+        <div className="relative mx-auto mt-10 hidden aspect-[1000/520] max-w-5xl md:block">
           <svg viewBox="0 0 1000 520" className="absolute inset-0 h-full w-full" aria-hidden="true">
             {NODES.map((n, i) => {
               const x = n.x * 10;
@@ -82,7 +82,7 @@ export function IntegrationsSection() {
         </div>
 
         {/* Mobile list */}
-        <ul className="mx-auto mt-12 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 md:hidden">
+        <ul className="mx-auto mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 md:hidden">
           {NODES.map((n) => (
             <li key={n.title}>
               <NodeCard node={n} />

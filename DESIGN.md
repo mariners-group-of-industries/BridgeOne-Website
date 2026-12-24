@@ -11,7 +11,7 @@
 | :--- | :--- | :--- |
 | **BOLD (Design Variance)** | `7 / 10` | Architectural Bento grids and interactive ERP/CRM simulators inside one continuous dark atmospheric environment (midnight `#05070D` → navy `#080F1F` → dark blue `#0B1730`) lit by royal-blue, indigo and cyan environmental gradients. |
 | **MOTION (Motion Intensity)** | `7 / 10` | Lenis smooth scrolling synced to GSAP ScrollTrigger, scroll-scrubbed hero/ERP/CRM choreography, CSS scroll-driven reveals, `cubic-bezier(0.22, 1, 0.36, 1)` easing, zero layout shift, and strict `prefers-reduced-motion` compliance (native scroll + static states). |
-| **DENSITY (Visual Density)** | `6 / 10` | Balanced executive clarity on marketing sections (`py-20 lg:py-24`) paired with high-precision tabular density (`tabular-nums`) inside live product previews and metric strips. |
+| **DENSITY (Visual Density)** | `6 / 10` | Balanced executive clarity on marketing sections (`section-y`) paired with high-precision tabular density (`tabular-nums`) inside live product previews and metric strips. |
 
 ---
 
@@ -100,7 +100,7 @@ radial + linear gradients that fade at the top/bottom edges so neighbouring sect
 
 ### Container & Grid
 - **Max Container Width**: `80rem` (`1280px` / `max-w-7xl`) centered with `px-4 sm:px-6 lg:px-8` horizontal padding.
-- **Section Vertical Rhythm**: `py-16 lg:py-24` (`64px` mobile, `96px` desktop).
+- **Section Vertical Rhythm**: `section-y` (`40px` mobile, `56px` desktop, top and bottom); `mt-8`–`mt-10` between a section header and its content.
 - **Grid Gaps**: `gap-5 lg:gap-6` (`20px`–`24px`) for Bento and card matrices.
 
 ### Border Radius Scale (sharp enterprise)

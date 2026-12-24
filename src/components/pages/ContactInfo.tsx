@@ -3,8 +3,8 @@ import { COMPANY_INFO } from "@/data/companyData";
 import { CopyButton } from "@/components/CopyButton";
 
 export function ContactInfo() {
-  const rows = [
-    { icon: Phone, label: "Phone", value: COMPANY_INFO.phone, href: COMPANY_INFO.phoneHref, copy: "+8801335149008" },
+  const rows: { icon: typeof Phone; label: string; value: string; href?: string; copy?: string; external?: boolean }[] = [
+    ...COMPANY_INFO.phones.map((phone, i) => ({ icon: Phone, label: `Phone ${i + 1}`, value: phone.label, href: phone.href, copy: phone.href.replace("tel:", "") })),
     { icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", href: COMPANY_INFO.whatsappHref, external: true },
     { icon: Mail, label: "Email", value: COMPANY_INFO.email, href: `mailto:${COMPANY_INFO.email}`, copy: COMPANY_INFO.email },
     { icon: MapPin, label: "Office", value: COMPANY_INFO.address, href: COMPANY_INFO.mapUrl, external: true },

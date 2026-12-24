@@ -63,7 +63,7 @@ export function CRMShowcase({ headingId = "crm-heading", eyebrow = "BridgeOne CR
           description="Follow one enquiry from first contact to closed deal — and see how ownership, follow-ups and reporting stay visible at every stage."
         />
 
-        <div ref={trackRef} className={cn("mt-14", scrollMode && "h-[340vh] lg:h-[230vh]")}>
+        <div ref={trackRef} className={cn("mt-9", scrollMode && "h-[340vh] lg:h-[230vh]")}>
         <div ref={ref} className={cn("grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10", scrollMode && "sticky top-[76px] gap-5 lg:top-[12vh]")}>
           {/* Phones (scroll mode): the current step only, with a progress strip */}
           {scrollMode ? (

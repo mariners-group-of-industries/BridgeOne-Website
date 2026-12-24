@@ -23,15 +23,18 @@ export function EcosystemBento() {
               <span className="text-blue-600">One connected vision.</span>
             </>
           }
-          description="Two flagship enterprise platforms for operations and sales, and two specialised products serving investment and community needs — all engineered and operated by BridgeOne."
+          description="Three flagship enterprise platforms for operations, sales and people, and two specialised products serving investment and community needs — all engineered and operated by BridgeOne."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-9 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
           <ProductCard slug="erp" from="left" className="lg:col-span-7" visualClass="bg-gradient-to-b from-blue-50/80 to-transparent" flagship>
             <ErpVisual />
           </ProductCard>
           <ProductCard slug="crm" from="right" className="lg:col-span-5" visualClass="bg-gradient-to-b from-teal-50/80 to-transparent" flagship>
             <CrmVisual />
+          </ProductCard>
+          <ProductCard slug="hrm" className="lg:col-span-12" visualClass="bg-gradient-to-b from-indigo-50/80 to-transparent" flagship wide>
+            <HrmVisual />
           </ProductCard>
           <ProductCard slug="biniyog-club" className="lg:col-span-6" visualClass="bg-gradient-to-b from-emerald-50/70 to-transparent">
             <BiniyogVisual />
@@ -50,6 +53,7 @@ function ProductCard({
   className,
   visualClass,
   flagship = false,
+  wide = false,
   from = "up",
   children,
 }: {
@@ -58,6 +62,8 @@ function ProductCard({
   className?: string;
   visualClass?: string;
   flagship?: boolean;
+  /** Full-row card: visual beside the copy on desktop. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   const p = getProductBySlug(slug)!;
@@ -66,11 +72,12 @@ function ProductCard({
       data-reveal={from}
       className={cn(
         "card card-interactive group relative flex flex-col overflow-hidden rounded-3xl",
+        wide && "lg:flex-row",
         flagship && (slug === "crm" ? "shadow-[0_0_0_1px_rgba(45,212,191,0.18),0_30px_80px_-40px_rgba(13,148,136,0.6)]" : "shadow-[0_0_0_1px_rgba(96,165,250,0.2),0_30px_80px_-40px_rgba(37,99,235,0.7)]"),
         className
       )}
     >
-      <div className={cn("relative h-[230px] overflow-hidden border-b border-slate-200/80 sm:h-[260px]", visualClass)} aria-hidden="true">
+      <div className={cn("relative h-[230px] overflow-hidden border-b border-slate-200/80 sm:h-[260px]", wide && "lg:h-auto lg:min-h-[320px] lg:w-7/12 lg:border-b-0 lg:border-r", visualClass)} aria-hidden="true">
         <div className="absolute inset-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-hover:scale-[1.015]">
           {children}
         </div>
@@ -138,6 +145,42 @@ function ErpVisual() {
           <div className="h-full w-[82%] rounded-full bg-blue-600" />
         </div>
         <p className="tabular mt-1 text-[10px] text-slate-500">412 employees · processing</p>
+      </div>
+    </div>
+  );
+}
+
+function HrmVisual() {
+  const rows = [
+    ["NR", "Nusrat R.", "08:52", "Present", "green"],
+    ["TA", "Tanvir A.", "09:24", "Late", "amber"],
+    ["SM", "Sadia M.", "Official visit", "Movement", "blue"],
+  ] as const;
+  return (
+    <div className="absolute inset-x-6 top-6 grid grid-cols-5 gap-3 sm:inset-x-10 lg:inset-y-0 lg:content-center">
+      <div className="col-span-5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[var(--shadow-window)] sm:col-span-3">
+        <p className="text-[11px] font-medium text-slate-600">Attendance today</p>
+        <div className="mt-1.5 divide-y divide-slate-100">
+          {rows.map(([ini, name, time, status, tone]) => (
+            <div key={name} className="grid grid-cols-[auto_1fr_auto_auto] items-center gap-2.5 py-2">
+              <Avatar initials={ini} color="#4F46E5" />
+              <span className="truncate text-[11px] font-medium">{name}</span>
+              <span className="tabular text-[10px] text-slate-500">{time}</span>
+              <Status tone={tone}>{status}</Status>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="col-span-2 hidden self-start rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[var(--shadow-window)] transition-transform duration-500 group-hover:-translate-y-1 sm:block">
+        <p className="text-[11px] font-medium text-slate-600">Salary sheet</p>
+        <ul className="mt-2.5 space-y-2.5 text-[11px] text-slate-700">
+          {["Calculated", "HR approved", "Finance approved"].map((s) => (
+            <li key={s} className="flex items-center gap-2">
+              <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-indigo-700" aria-hidden="true" />
+              {s}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

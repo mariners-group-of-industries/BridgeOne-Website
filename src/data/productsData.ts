@@ -1,4 +1,4 @@
-export type ProductSlug = "erp" | "crm" | "biniyog-club" | "marine-shadi";
+export type ProductSlug = "erp" | "crm" | "hrm" | "biniyog-club" | "marine-shadi";
 
 export interface ProductScreenshot {
   src: string;
@@ -321,8 +321,166 @@ export const PRODUCTS: ProductDefinition[] = [
     heroTextureSrc: "/images/products/bridgeone-crm/desktop-hero.webp",
   },
   {
-    slug: "biniyog-club",
+    slug: "hrm",
     index: "03",
+    name: "BridgeOne HRM",
+    shortName: "HRM",
+    category: "Human Resource Management",
+    tagline: "Attendance, Leave & Payroll from One Employee Record",
+    positioning:
+      "A human resource platform that takes biometric attendance, shifts, leave and overtime through to an approved salary sheet and a published payslip.",
+    overview:
+      "BridgeOne HRM manages employee records, device attendance, shift calendars, leave, overtime and multi-stage payroll approval across offices, and gives every employee a self-service workspace.",
+    liveUrl: "https://erp.brg1.io",
+    domainLabel: "erp.brg1.io",
+    logoSrc: "/brand/logo-color.png",
+    logoAlt: "BridgeOne HRM logo",
+    logoWidth: 175,
+    logoHeight: 36,
+    logoSurface: "light",
+    accentHex: "#4F46E5",
+    secondaryHex: "#2563EB",
+    surfaceTint: "#EEF2FF",
+    primaryCtaLabel: "Explore BridgeOne HRM",
+    secondaryCtaLabel: "Request a Demo",
+    secondaryCtaType: "demo",
+    authNote:
+      "BridgeOne HRM runs inside the BridgeOne platform at erp.brg1.io, behind role-based sign-in. The full workspace is shown in a scheduled live demo.",
+    highlights: [
+      "Biometric attendance and shift calendars",
+      "Leave, movement and overtime approval",
+      "Payroll with multi-stage approval",
+      "Employee self-service and payslips",
+    ],
+    problemsSolved: [
+      {
+        title: "Attendance Re-Typed Before Every Payroll",
+        description:
+          "Punches arrive from the attendance device and feed the salary sheet directly, with late and absence deductions worked out by your own rules.",
+      },
+      {
+        title: "Leave Approved in Chat, Forgotten at Month End",
+        description:
+          "Applications, balances and decisions are kept on the employee record, so approved leave and official visits are already counted when salaries are calculated.",
+      },
+      {
+        title: "Salary Sheets Nobody Can Trace",
+        description:
+          "Each payroll batch keeps its calculation, its approval stages and the name of everyone who submitted, approved or rejected it.",
+      },
+    ],
+    verifiedCapabilities: [
+      {
+        title: "Employee Records",
+        description:
+          "Personal, job, academic and salary details with documents, employment history and reporting managers.",
+      },
+      {
+        title: "Biometric Attendance",
+        description:
+          "ZKTeco device integration with daily in and out times, late tracking and WhatsApp attendance notifications.",
+      },
+      {
+        title: "Shift Calendars & Rosters",
+        description:
+          "Work calendars, general and rotating shifts, weekly off days and holidays assigned by office or employee.",
+      },
+      {
+        title: "Leave & Movement",
+        description:
+          "Applications with attachments, balances by leave type, and official visits recorded separately from absence.",
+      },
+      {
+        title: "Overtime",
+        description:
+          "Overtime calculated from attendance or entered manually, then approved before it is paid.",
+      },
+      {
+        title: "Payroll & Payslips",
+        description:
+          "Monthly salary batches by office with allowances, provident fund and attendance deductions, multi-stage approval and published payslips.",
+      },
+      {
+        title: "Bonus & Increment",
+        description:
+          "Bonus runs based on service length and gross salary, and increments with an effective date and approval.",
+      },
+      {
+        title: "Employee Self-Service",
+        description:
+          "Each employee sees their own attendance, calendar, leave balance and payslips, and can request a correction.",
+      },
+      {
+        title: "Policies & Notices",
+        description:
+          "HR rules in one place, with notices, company policies and a code of conduct that employees acknowledge.",
+      },
+      {
+        title: "HR Analytics & Reports",
+        description:
+          "Office and department dashboards, plus 30+ reports including job cards, salary sheets, PF statements and salary certificates.",
+      },
+    ],
+    targetUsers: [
+      "HR and payroll teams in multi-office companies",
+      "Factories and plants running shifts",
+      "Corporate groups with several business units",
+      "Companies with field and sales staff",
+    ],
+    benefits: [
+      {
+        title: "Payroll Built on Real Attendance",
+        description:
+          "The salary sheet is calculated from the same attendance, leave and overtime records that HR approves during the month.",
+      },
+      {
+        title: "Policies You Set Yourself",
+        description:
+          "Leave types, late rules, allowances, bonus and provident fund are configured by HR to match company policy.",
+      },
+      {
+        title: "Employees Answer Their Own Questions",
+        description:
+          "Balances, payslips and attendance history are available to each employee without a request to the HR desk.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How does BridgeOne HRM relate to BridgeOne ERP?",
+        answer:
+          "BridgeOne HRM is the people and payroll product on the BridgeOne platform. It uses the same sign-in, offices and roles as BridgeOne ERP, and posts payroll to the ERP's accounts.",
+      },
+      {
+        question: "Which attendance devices does it work with?",
+        answer:
+          "It integrates with ZKTeco biometric devices. Tell us your device model when you book a demo and we will confirm compatibility.",
+      },
+      {
+        question: "Can payroll go through more than one approver?",
+        answer:
+          "Yes. A salary batch moves through the approval stages you set up, and payslips can be published only after the final approval.",
+      },
+      {
+        question: "How are salaries paid out?",
+        answer:
+          "Each employee can be set to bank, cash or mobile financial services such as bKash and Nagad. The system prepares the salary advice; your team makes the payment.",
+      },
+    ],
+    screenshots: [
+      {
+        src: "/images/products/bridgeone-erp/desktop-hero.webp",
+        alt: "BridgeOne platform sign-in portal used by BridgeOne HRM",
+        label: "Platform Sign-In (Desktop)",
+        kind: "desktop",
+        width: 2880,
+        height: 2000,
+      },
+    ],
+    heroTextureSrc: "/images/products/bridgeone-erp/desktop-hero.webp",
+  },
+  {
+    slug: "biniyog-club",
+    index: "04",
     name: "Biniyog Club",
     shortName: "Biniyog Club",
     category: "Digital Investment Management Platform",
@@ -466,7 +624,7 @@ export const PRODUCTS: ProductDefinition[] = [
   },
   {
     slug: "marine-shadi",
-    index: "04",
+    index: "05",
     name: "Marine Shadi",
     shortName: "Marine Shadi",
     category: "Islamic Matrimonial Platform",

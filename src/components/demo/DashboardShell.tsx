@@ -13,7 +13,7 @@ export interface ShellModule {
 
 /**
  * Generic enterprise application shell (sidebar + top bar + content) used by
- * ERP and CRM demos. Uses container queries so it adapts to wherever it is placed.
+ * ERP, CRM and HRM demos. Uses container queries so it adapts to wherever it is placed.
  */
 export function DashboardShell({
   product,
@@ -27,7 +27,7 @@ export function DashboardShell({
   className,
   compact = false,
 }: {
-  product: "ERP" | "CRM";
+  product: "ERP" | "CRM" | "HRM";
   accent: string;
   modules: ShellModule[];
   active: string;

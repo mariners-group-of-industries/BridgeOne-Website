@@ -199,11 +199,11 @@
   }
 
   .section-y {
-    padding-block: 4rem;
+    padding-block: 2.5rem;
   }
   @media (min-width: 1024px) {
     .section-y {
-      padding-block: 6rem;
+      padding-block: 3.5rem;
     }
   }
 
@@ -1070,10 +1070,10 @@
   }
 }
 
-/* Scroll progress indicator (driven by --scroll-progress from SmoothScroll) */
+/* Scroll progress indicator (transform set by SmoothScroll) */
 .scroll-progress {
   transform-origin: left;
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(0);
 }
 
 /* Lenis */

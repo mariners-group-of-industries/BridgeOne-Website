@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 export const INTEREST_OPTIONS = [
   "BridgeOne ERP",
   "BridgeOne CRM",
+  "BridgeOne HRM",
   "Biniyog Club",
   "Marine Shadi",
   "Custom Software Development",

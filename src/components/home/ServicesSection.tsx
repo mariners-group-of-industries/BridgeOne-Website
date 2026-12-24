@@ -32,7 +32,7 @@ export function ServicesSection() {
           </Link>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12 lg:gap-6">
           <ServiceCard className="lg:col-span-7" href="/services/website-development" title="Website development" body="Corporate platforms, portals and landing pages engineered for speed, accessibility and technical SEO." visual={<WebVisual />} />
           <ServiceCard className="lg:col-span-5" href="/services/mobile-app-development" title="Mobile app development" body="Cross-platform apps for customers and field teams, synchronised with your web systems." visual={<MobileVisual />} />
           <ServiceCard className="lg:col-span-4" href="/services/custom-software-development" title="Custom software" body="Purpose-built systems modelled on your own business rules." visual={<ArchitectureVisual />} />

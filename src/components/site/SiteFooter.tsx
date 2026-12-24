@@ -22,19 +22,21 @@ export function SiteFooter() {
       </h2>
       <div className="bg-obsidian-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" aria-hidden="true" />
 
-      <div className="container-site relative pt-16 lg:pt-24">
+      <div className="container-site relative pt-10 lg:pt-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Image src="/brand/logo-color.png" alt="BridgeOne" width={720} height={148} className="only-light h-8 w-auto" />
             <Image src="/brand/logo-white.png" alt="BridgeOne" width={720} height={148} className="only-dark h-8 w-auto" />
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-slate-400">{COMPANY_INFO.supportingDescription}</p>
             <ul className="mt-6 space-y-1 text-[14px] lg:space-y-2.5">
-              <li>
-                <a href={COMPANY_INFO.phoneHref} className="inline-flex min-h-6 items-center gap-2.5 hover:text-white">
-                  <Phone className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                  <span className="tabular">{COMPANY_INFO.phone}</span>
-                </a>
-              </li>
+              {COMPANY_INFO.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a href={phone.href} className="inline-flex min-h-6 items-center gap-2.5 hover:text-white">
+                    <Phone className="h-4 w-4 text-slate-500" aria-hidden="true" />
+                    <span className="tabular">{phone.label}</span>
+                  </a>
+                </li>
+              ))}
               <li>
                 <a href={`mailto:${COMPANY_INFO.email}`} className="inline-flex min-h-6 items-center gap-2.5 hover:text-white">
                   <Mail className="h-4 w-4 text-slate-500" aria-hidden="true" />

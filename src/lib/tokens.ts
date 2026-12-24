@@ -26,6 +26,12 @@ export const TOKENS = {
       surfaceTint: "#F0FDFA",
       darkSurface: "#091824",
     },
+    hrm: {
+      accent: "#4F46E5",
+      secondary: "#38BDF8",
+      surfaceTint: "#EEF2FF",
+      darkSurface: "#0F1230",
+    },
     "biniyog-club": {
       accent: "#008652",
       secondary: "#34D399",

@@ -28,7 +28,7 @@ export function LegalDocument({ title, summary, updated, sections }: LegalDocume
         }
       />
 
-      <section className="bg-white py-12 lg:py-16">
+      <section className="bg-white py-10 lg:py-12">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="card divide-y divide-slate-200 p-2 sm:p-4">
             {sections.map((section, idx) => (

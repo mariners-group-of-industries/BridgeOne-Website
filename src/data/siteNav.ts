@@ -28,6 +28,13 @@ export const PRODUCT_NAV: ProductNavItem[] = [
     description: "Lead distribution, pipeline stages, follow-ups and quotation workflows.",
   },
   {
+    slug: "hrm",
+    label: "BridgeOne HRM",
+    href: "/products/hrm",
+    platformUrl: "https://erp.brg1.io",
+    description: "Biometric attendance, leave, payroll approval and employee self-service.",
+  },
+  {
     slug: "biniyog-club",
     label: "Biniyog Club",
     href: "/products/biniyog-club",
@@ -49,7 +56,7 @@ export const FUNCTION_NAV: NavLink[] = [
   { label: "Inventory & Supply Chain", href: "/products/erp#inventory", description: "Warehouses, requisitions, reorder" },
   { label: "Sales & Distribution", href: "/products/erp#sales", description: "Orders, dispatch, collections" },
   { label: "Asset Management", href: "/products/erp#assets", description: "Register, depreciation, maintenance" },
-  { label: "Human Resources", href: "/products/erp#hr", description: "Employees, attendance, payroll" },
+  { label: "Human Resources", href: "/products/hrm", description: "Employees, attendance, payroll" },
   { label: "Sales & Marketing", href: "/products/crm", description: "Leads, pipeline, follow-ups" },
 ];
 
@@ -65,7 +72,7 @@ export const SERVICE_NAV: NavLink[] = [
 ];
 
 export const RESOURCE_NAV: NavLink[] = [
-  { label: "Platform Portfolio", href: "/portfolio", description: "Our four live platforms in production" },
+  { label: "Platform Portfolio", href: "/portfolio", description: "Our five live platforms in production" },
   { label: "Technology Stack", href: "/technologies", description: "How we engineer and deploy" },
   { label: "Frequently Asked Questions", href: "/#faq", description: "Products, demos and engagement" },
 ];

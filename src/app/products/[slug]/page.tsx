@@ -10,6 +10,7 @@ import { ScreenshotGallery } from "@/components/pages/ScreenshotGallery";
 import { ProductHeroVisual } from "@/components/pages/ProductHeroVisual";
 import { ERPShowcase } from "@/components/showcase/ERPShowcase";
 import { CRMShowcase } from "@/components/showcase/CRMShowcase";
+import { HRMShowcase } from "@/components/showcase/HRMShowcase";
 import { WorkflowSection } from "@/components/home/WorkflowSection";
 import { FAQList, FAQJsonLd } from "@/components/home/FAQSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const SHOWCASE_INDUSTRIES: Record<string, string[]> = {
   erp: ["manufacturing", "retail", "corporate", "logistics"],
+  hrm: ["manufacturing", "corporate", "logistics"],
   crm: ["distribution", "professional-services", "corporate"],
 };
 
@@ -49,7 +51,7 @@ export default async function ProductPage({ params }: Props) {
   const p = getProductBySlug(slug);
   if (!p) notFound();
 
-  const flagship = p.slug === "erp" || p.slug === "crm";
+  const flagship = p.slug === "erp" || p.slug === "crm" || p.slug === "hrm";
   const related = PRODUCTS.filter((x) => x.slug !== p.slug);
   const industries = INDUSTRIES.filter((i) => SHOWCASE_INDUSTRIES[p.slug]?.includes(i.slug));
   // Exclude captures that display project return figures (no financial return claims on this site).
@@ -74,7 +76,7 @@ export default async function ProductPage({ params }: Props) {
         title={
           <>
             {p.name}
-            <span className="mt-2 block text-[0.62em] leading-tight" style={{ color: p.accentHex }}>
+            <span className="mt-2 block text-[0.62em] leading-tight" style={{ color: p.slug === "hrm" ? "var(--color-indigo-700)" : p.accentHex }}>
               {p.tagline}
             </span>
           </>
@@ -111,8 +113,8 @@ export default async function ProductPage({ params }: Props) {
 
       {/* Problems solved */}
       <Section tone="white" labelledBy="problems-heading">
-        <TwoColHeader id="problems-heading" eyebrow="Problems solved" title={<>What {p.shortName === "ERP" || p.shortName === "CRM" ? `BridgeOne ${p.shortName}` : p.name} fixes</>} description={p.positioning} />
-        <div className="mt-12">
+        <TwoColHeader id="problems-heading" eyebrow="Problems solved" title={<>What {p.name} fixes</>} description={p.positioning} />
+        <div className="mt-8">
           <ProblemList items={p.problemsSolved} accent={p.accentHex} />
         </div>
       </Section>
@@ -121,10 +123,12 @@ export default async function ProductPage({ params }: Props) {
       {p.slug === "erp" ? <ERPShowcase headingId="erp-demo-heading" eyebrow="Interactive module tour" /> : null}
       {p.slug === "crm" ? <CRMShowcase headingId="crm-demo-heading" eyebrow="Interactive pipeline demo" /> : null}
 
+      {p.slug === "hrm" ? <HRMShowcase headingId="hrm-demo-heading" eyebrow="Interactive module tour" /> : null}
+
       {/* Capability directory */}
       <Section tone={flagship ? "white" : "subtle"} labelledBy="cap-heading">
         <TwoColHeader id="cap-heading" eyebrow="Capabilities" title="Verified module directory" description={`Capabilities currently available in ${p.name}. Specific configuration is confirmed during your demo.`} />
-        <div className="mt-12">
+        <div className="mt-8">
           <CapabilityGrid items={p.verifiedCapabilities} accent={p.accentHex} />
         </div>
       </Section>
@@ -135,7 +139,7 @@ export default async function ProductPage({ params }: Props) {
       {!flagship ? (
         <Section tone="white" labelledBy="shots-heading">
           <TwoColHeader id="shots-heading" eyebrow="Live platform" title={`Inside ${p.name}`} description={`Captures of the public ${p.domainLabel} experience.`} />
-          <div className="mt-12">
+          <div className="mt-8">
             <ScreenshotGallery shots={shots} domain={p.domainLabel} accent={p.accentHex} />
           </div>
         </Section>
@@ -169,7 +173,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="grid grid-cols-1 gap-4 lg:col-span-7">
             {p.benefits.map((b, i) => (
               <article key={b.title} data-reveal="" className="card rounded-2xl p-6">
-                <span className="font-mono text-[12px]" style={{ color: p.accentHex }}>
+                <span className="font-mono text-[12px]" style={{ color: p.slug === "hrm" ? "var(--color-indigo-700)" : p.accentHex }}>
                   Benefit {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-2 text-[17px] font-medium text-slate-900">{b.title}</h3>
@@ -190,7 +194,7 @@ export default async function ProductPage({ params }: Props) {
             {p.authNote ? (
               <p className="mt-5 flex gap-2.5 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-[14px] leading-relaxed text-slate-600">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
-                {p.slug === "erp" || p.slug === "crm"
+                {flagship
                   ? `${p.domainLabel} is a live production platform behind authenticated sign-in. The full workspace is shown in a scheduled live demo; the interactive previews on this page use illustrative demo data.`
                   : p.authNote}
               </p>
@@ -208,7 +212,7 @@ export default async function ProductPage({ params }: Props) {
         <h2 id="related-heading" className="t-card text-slate-900">
           More from the BridgeOne ecosystem
         </h2>
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {related.map((r) => (
             <RelatedCard key={r.slug} product={r} />
           ))}

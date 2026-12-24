@@ -41,7 +41,7 @@ export function SolutionsSwitcher() {
         <div
           role="tablist"
           aria-label="Industries"
-          className="scrollbar-none mx-auto mt-12 flex max-w-full gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1 shadow-[var(--shadow-card-rest)] lg:w-fit"
+          className="scrollbar-none mx-auto mt-8 flex max-w-full gap-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-1 shadow-[var(--shadow-card-rest)] lg:w-fit"
           onKeyDown={(e) => {
             if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
             e.preventDefault();
@@ -85,7 +85,7 @@ export function SolutionsSwitcher() {
                   <span
                     className={cn(
                       "mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold",
-                      m.product === "ERP" ? "bg-blue-50 text-blue-700" : m.product === "CRM" ? "bg-teal-50 text-teal-700" : "bg-slate-100 text-slate-700"
+                      m.product === "ERP" ? "bg-blue-50 text-blue-700" : m.product === "CRM" ? "bg-teal-50 text-teal-700" : m.product === "HRM" ? "bg-indigo-50 text-indigo-700" : "bg-slate-100 text-slate-700"
                     )}
                   >
                     {m.product === "Service" ? "SVC" : m.product}

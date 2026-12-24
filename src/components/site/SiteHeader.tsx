@@ -149,7 +149,7 @@ export function SiteHeader() {
                       }
                     }}
                     className={cn(
-                      "relative flex h-10 items-center gap-1 rounded-full px-3.5 text-[14.5px] font-medium transition-colors",
+                      "relative flex h-10 items-center gap-1 rounded-full px-2.5 text-[14.5px] font-medium transition-colors xl:px-3.5",
                       openMenu === item.menu || isActive(item.menu) ? "text-slate-900" : "text-slate-600 hover:text-slate-900"
                     )}
                   >
@@ -167,7 +167,7 @@ export function SiteHeader() {
                     href={item.href!}
                     aria-current={pathname === item.href ? "page" : undefined}
                     className={cn(
-                      "relative flex h-10 items-center rounded-full px-3.5 text-[14.5px] font-medium transition-colors",
+                      "relative flex h-10 items-center rounded-full px-2.5 text-[14.5px] font-medium transition-colors xl:px-3.5",
                       pathname === item.href ? "text-slate-900" : "text-slate-600 hover:text-slate-900"
                     )}
                   >
@@ -182,7 +182,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <Link href="/products" className="btn btn-sm rounded-full text-slate-700 hover:bg-[var(--hover-soft)] hover:text-slate-900">
+          <Link href="/products" className="btn btn-sm hidden rounded-full text-slate-700 xl:inline-flex hover:bg-[var(--hover-soft)] hover:text-slate-900">
             Explore Products
           </Link>
           <DemoButton size="sm" source="Header" className="rounded-full px-4">
@@ -249,7 +249,7 @@ function ProductsPanel() {
     <div className="grid grid-cols-12">
       <div className="col-span-8 grid grid-cols-2 gap-1 p-3">
         {PRODUCT_NAV.map((p, i) => (
-          <div key={p.slug} className={cn("group relative rounded-2xl p-4 transition-colors hover:bg-slate-50", i < 2 && "")}>
+          <div key={p.slug} className={"group relative rounded-2xl p-4 transition-colors hover:bg-slate-50"}>
             <div className="flex items-start gap-3.5">
               <ProductMark slug={p.slug} size={40} />
               <div className="min-w-0 flex-1">
@@ -257,7 +257,7 @@ function ProductsPanel() {
                   <Link href={p.href} className="text-[15px] font-medium text-slate-900 after:absolute after:inset-0 after:rounded-2xl">
                     {p.label}
                   </Link>
-                  {i < 2 ? <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-blue-700">Flagship</span> : null}
+                  {i < 3 ? <span className="rounded-md bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-blue-700">Flagship</span> : null}
                 </div>
                 <p className="mt-1 text-[13px] leading-snug text-slate-600">{p.description}</p>
                 <a
@@ -278,7 +278,7 @@ function ProductsPanel() {
       <div className="col-span-4 flex flex-col justify-between border-l border-slate-200 bg-slate-50/70 p-6">
         <div>
           <p className="text-[15px] leading-relaxed text-slate-700">
-            Four live platforms engineered and operated by BridgeOne — from enterprise operations to community products.
+            Five live platforms engineered and operated by BridgeOne — from enterprise operations to community products.
           </p>
         </div>
         <Link href="/products" className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800">
@@ -337,7 +337,7 @@ function ServicesPanel() {
       <div className="col-span-4 border-l border-slate-200 bg-slate-50/70 p-6">
         <p className="t-eyebrow text-slate-500">Engineering services</p>
         <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
-          The same team that builds BridgeOne ERP and CRM builds custom software, web and mobile products for clients.
+          The same team that builds BridgeOne ERP, CRM and HRM builds custom software, web and mobile products for clients.
         </p>
         <Link href="/services" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800">
           All services

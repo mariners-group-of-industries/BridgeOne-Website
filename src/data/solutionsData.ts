@@ -28,7 +28,7 @@ export interface IndustrySolution {
   summary: string;
   icon: "Factory" | "Store" | "Truck" | "Building2" | "Ship" | "Briefcase";
   challenges: { title: string; description: string }[];
-  modules: { name: string; product: "ERP" | "CRM" | "Service"; description: string }[];
+  modules: { name: string; product: "ERP" | "CRM" | "HRM" | "Service"; description: string }[];
   kpis: IndustryKpi[];
   preview: "production" | "outlets" | "routes" | "consolidated" | "fleet" | "projects";
   ctaService: string;
@@ -60,7 +60,7 @@ export const INDUSTRIES: IndustrySolution[] = [
     modules: [
       { name: "Inventory & Procurement", product: "ERP", description: "Requisitions, goods receipts, vendor ledgers and reorder thresholds." },
       { name: "Accounting & Finance", product: "ERP", description: "Double-entry ledger with cost-center tracking." },
-      { name: "HR & Payroll", product: "ERP", description: "Shift attendance integration and monthly salary sheets." },
+      { name: "HR & Payroll", product: "HRM", description: "Shift attendance integration and monthly salary sheets." },
     ],
     kpis: [
       { label: "Stores tracked", value: "6", tone: "neutral" },
@@ -138,7 +138,7 @@ export const INDUSTRIES: IndustrySolution[] = [
     modules: [
       { name: "Department & Multi-Company Control", product: "ERP", description: "Cost centers, branch visibility and RBAC." },
       { name: "Accounting & Finance", product: "ERP", description: "Voucher approvals, reconciliation and P&L reporting." },
-      { name: "HR & Payroll", product: "ERP", description: "Group-wide employee records and salary processing." },
+      { name: "HR & Payroll", product: "HRM", description: "Group-wide employee records and salary processing." },
     ],
     kpis: [
       { label: "Entities", value: "8", tone: "neutral" },
@@ -162,7 +162,7 @@ export const INDUSTRIES: IndustrySolution[] = [
       { title: "Field-to-office gaps", description: "Operational updates reach the office late." },
     ],
     modules: [
-      { name: "HR & Payroll", product: "ERP", description: "Employee records, leave and salary processing." },
+      { name: "HR & Payroll", product: "HRM", description: "Employee records, leave and salary processing." },
       { name: "Accounting & Finance", product: "ERP", description: "Cost-center tracking per job, unit or branch." },
       { name: "Custom Software & Mobile", product: "Service", description: "Purpose-built operational tools and mobile apps." },
     ],

@@ -57,7 +57,7 @@ export default function SolutionsPage() {
 
       <Section tone="white" labelledBy="ind-heading">
         <TwoColHeader id="ind-heading" eyebrow="By industry" title="Choose your industry" description="Each solution page explains the operational challenges we address and the modules involved." />
-        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES.map((i) => {
             return (
               <li key={i.slug} data-reveal="">
@@ -84,7 +84,7 @@ export default function SolutionsPage() {
                 <span className="text-[16.5px] font-medium text-slate-900">{f.label}</span>
                 <span className="mt-1 text-[14px] text-slate-600">{f.description}</span>
                 <span className="mt-4 inline-flex items-center gap-1 text-[13.5px] font-medium text-blue-700">
-                  {f.href.includes("crm") ? "BridgeOne CRM" : "BridgeOne ERP"}
+                  {f.href.includes("crm") ? "BridgeOne CRM" : f.href.includes("hrm") ? "BridgeOne HRM" : "BridgeOne ERP"}
                 </span>
               </Link>
             </li>

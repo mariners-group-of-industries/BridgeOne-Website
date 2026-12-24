@@ -8,6 +8,7 @@ import type { ProductSlug } from "@/data/productsData";
 const ORBIT: { slug: ProductSlug; x: string; y: string; delay: string }[] = [
   { slug: "erp", x: "8%", y: "22%", delay: "0s" },
   { slug: "crm", x: "86%", y: "18%", delay: "1.5s" },
+  { slug: "hrm", x: "4%", y: "48%", delay: "2.2s" },
   { slug: "biniyog-club", x: "12%", y: "74%", delay: "3s" },
   { slug: "marine-shadi", x: "84%", y: "72%", delay: "4.5s" },
 ];
@@ -28,9 +29,9 @@ export function FinalCTA({
   interest?: string;
 }) {
   return (
-    <section aria-labelledby="cta-heading" className="py-16 lg:py-24">
+    <section aria-labelledby="cta-heading" className="section-y">
       <div className="container-site">
-        <div className="on-dark env env-cta relative overflow-hidden rounded-3xl border border-white/10 px-6 py-16 text-center shadow-[0_40px_120px_-40px_rgba(37,99,235,0.55)] sm:px-12 lg:py-24">
+        <div className="on-dark env env-cta relative overflow-hidden rounded-3xl border border-white/10 px-6 py-12 text-center shadow-[0_40px_120px_-40px_rgba(37,99,235,0.55)] sm:px-12 lg:py-16">
           <div className="bg-obsidian-grid grid-fade-mask pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="pointer-events-none absolute left-1/2 top-0 h-80 w-[44rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden="true" />
           {/* ambient product ecosystem */}
@@ -56,7 +57,7 @@ export function FinalCTA({
               <DemoButton interest={interest} source="Final CTA" className="h-12 px-6">
                 Book a demo
               </DemoButton>
-              <Link href="/contact" className="btn btn-ghost-dark h-12 px-6">
+              <Link href="/contact" className="btn btn-secondary h-12 px-6">
                 Talk to our team
               </Link>
             </div>
